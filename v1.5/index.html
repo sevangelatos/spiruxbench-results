@@ -25,6 +25,7 @@
   --purple:#a78bfa;
   --radius:14px;
   --radius-sm:9px;
+  --rank-w:2.75rem;
   --shadow:0 8px 30px rgba(0,0,0,.35);
   --font-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
   --font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
@@ -173,6 +174,15 @@ a:hover{text-decoration:underline}
 
 /* Table */
 .table-wrap{overflow-x:auto}
+/* Right-edge fade: shown only while columns sit off-screen (see updateScrollHint). */
+.table-fade{position:relative}
+.table-fade::after{
+  content:"";position:absolute;top:0;right:0;bottom:0;width:1.5rem;z-index:6;
+  pointer-events:none;background:linear-gradient(90deg,transparent,var(--surface));
+  opacity:0;transition:opacity .2s;
+}
+.table-fade.has-more::after{opacity:1}
+body.view-cards .table-fade{display:none}
 table{border-collapse:separate;border-spacing:0;width:100%}
 #t{min-width:960px}
 #t th,#t td{box-sizing:border-box;padding:.6rem .55rem;border-bottom:1px solid var(--border-subtle);text-align:left;vertical-align:middle}
@@ -191,16 +201,17 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 #t tbody tr.is-hidden{display:none}
 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 th.n{text-align:right;white-space:normal}
+.th-short{display:none}
 .muted{color:var(--text-faint)}
 .d{color:var(--text-muted);font-size:.82em}
 .score-cell strong{font-weight:700;color:var(--text)}
 
 /* Sticky first two columns */
 #t th:nth-child(1),#t td:nth-child(1){
-  position:sticky;left:0;width:2.75rem;min-width:2.75rem;background:var(--surface);z-index:2;
+  position:sticky;left:0;width:var(--rank-w);min-width:var(--rank-w);background:var(--surface);z-index:2;
   padding:.6rem .4rem;text-align:center;
 }
-#t th.run-col,#t td.run-col{position:sticky;left:2.75rem;background:var(--surface);z-index:2}
+#t th.run-col,#t td.run-col{position:sticky;left:var(--rank-w);background:var(--surface);z-index:2}
 #t thead th:nth-child(1),#t thead th.run-col{background:var(--bg-elev);z-index:4}
 #t td.run-col,#t th.run-col{box-shadow:1px 0 0 var(--border)}
 #t tbody tr:hover td:nth-child(1),#t tbody tr:hover td.run-col{background:var(--surface-hover)}
@@ -319,6 +330,32 @@ body.view-table .cards-wrap{display:none}
   .run-cell a,.run-cell .m{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .search-box{max-width:none;flex:1 1 100%}
 }
+/* Narrow screens (<800px): tighter table so more metrics fit. The rank and run
+   columns stay sticky; the remaining columns scroll horizontally. Logos and the
+   model sub-line are dropped here; run names wrap instead of truncating. */
+@media (max-width:800px){
+  :root{--rank-w:1.9rem}
+  #t{min-width:0}
+  #t th,#t td{padding:.45rem .3rem;font-size:.78rem}
+  #t thead th{font-size:.6rem;letter-spacing:.02em;line-height:1.2;padding:.5rem .3rem}
+  #t thead th.n{max-width:none}
+  .th-long{display:none}
+  .th-short{display:inline}
+  #t thead th .sort-ind{margin-left:.12rem;font-size:.6rem}
+  #t th:nth-child(1),#t td:nth-child(1){padding:.45rem .15rem}
+  #t th:last-child,#t td:last-child{padding-right:.6rem}
+  #t .rank-badge{min-width:1.35rem;height:1.35rem;padding:0 .2rem;font-size:.66rem}
+  #t .run-cell{min-width:0;max-width:none;width:7.4rem;gap:0}
+  #t .run-logo{display:none}
+  #t .run-meta a{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:.8rem}
+  #t .run-meta .m{display:none}
+  #t .pill{min-width:1.5rem;padding:.1rem .25rem;font-size:.7rem}
+  #t .score-cell .d{display:block;font-size:.68rem;margin-top:.1rem}
+  #t td small{margin-left:0;margin-top:.15rem;padding:0 .25rem;font-size:.6rem;display:table}
+  #t .bar{min-width:0}
+  #t .bar-track{width:2.25rem;margin-right:.3rem}
+  #t .bar b{font-size:.74rem}
+}
 </style></head><body>
 <div class="page">
   <header class="topbar">
@@ -415,7 +452,7 @@ body.view-table .cards-wrap{display:none}
       </div>
     </div>
 
-    <div class="table-wrap"><table id="t"><thead><tr><th>#</th><th class="run-col">Run</th><th class="n">Passed</th><th class="n">Failed</th><th class="n">Error</th><th class="n sort-active">Final score<span class="sort-ind">▼</span></th><th class="n">Avg context footprint/task</th><th class="n">Avg agent wall time/task</th><th class="n">Points / agent wall s</th><th class="n">Points / 1k recorded output tokens</th><th>% of max</th></tr></thead>
+    <div class="table-fade" id="tableFade"><div class="table-wrap" id="tableWrap"><table id="t"><thead><tr><th>#</th><th class="run-col">Run</th><th class="n"><span class="th-long">Passed</span><span class="th-short">Pass</span></th><th class="n"><span class="th-long">Failed</span><span class="th-short">Fail</span></th><th class="n"><span class="th-long">Error</span><span class="th-short">Err</span></th><th class="n sort-active">Final score<span class="sort-ind">▼</span></th><th class="n"><span class="th-long">Avg context footprint/task</span><span class="th-short">Avg ctx</span></th><th class="n"><span class="th-long">Avg agent wall time/task</span><span class="th-short">Avg time</span></th><th class="n"><span class="th-long">Points / agent wall s</span><span class="th-short">Pts / s</span></th><th class="n"><span class="th-long">Points / 1k recorded output tokens</span><span class="th-short">Pts / 1k tok</span></th><th>% of max</th></tr></thead>
 <tbody>
 <tr data-s="[1, &quot;Qwen3.8-Flash-Next-UD-IQ4_XS&quot;, 59, 18, 0, 524.83, 50217, 443, 0.01538300329452593, 0.1999529858553717, 73.3, &quot;qwen.svg&quot;, &quot;Qwen3.8-Flash-Next_UD-IQ4_XS-2.html&quot;]" data-basis="declared" data-est="1" data-challenges="77" data-max="716.00" data-sub="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS" data-search="qwen3.8-flash-next-ud-iq4_xs unsloth/qwen3.8-flash-next-gguf:ud-iq4_xs qwen3.8-flash-next-ud-iq4_xs declared"><td class="rank-cell"><span class="rank-badge rank-1">1</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.8-Flash-Next_UD-IQ4_XS-2.html">Qwen3.8-Flash-Next-UD-IQ4_XS</a><div class="m" title="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS">unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS</div></div></div></td>
@@ -489,7 +526,7 @@ body.view-table .cards-wrap{display:none}
 <td class="n" title="77 tasks; suite 6747c6076996">0.014</td>
 <td class="n" title="77 tasks; suite 6747c6076996; incomplete usage evidence for 15 tasks; recorded tokens may undercount generation">0.067 <small>est.</small></td>
 <td class="bar" title="32/77 challenges passed"><div class="bar-track"><i style="width:40.2%"></i></div><b>40.2%</b></td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
     <div class="cards-wrap" id="cards"></div>
     <div class="empty-state" id="emptyState">No runs match the current search or filter.</div>
   </section>
@@ -506,6 +543,8 @@ const tb=document.querySelector('tbody'),ths=[...document.querySelectorAll('th')
 const gd=document.getElementById('chart');
 const cardsEl=document.getElementById('cards');
 const emptyEl=document.getElementById('emptyState');
+const tableWrap=document.getElementById('tableWrap');
+const tableFade=document.getElementById('tableFade');
 const countEl=document.getElementById('resultCount');
 const searchInput=document.getElementById('searchInput');
 const mobileSort=document.getElementById('mobileSort');
@@ -540,6 +579,7 @@ function setView(mode,persist=true){
   document.body.classList.toggle('view-table',mode==='table');
   document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('active',b.dataset.view===mode));
   if(persist)try{localStorage.setItem('ad100-view',mode);}catch(e){}
+  updateScrollHint();
 }
 (function initView(){
   const saved=localStorage.getItem('ad100-view');
@@ -547,6 +587,14 @@ function setView(mode,persist=true){
   setView(saved||def,false);
 })();
 document.querySelectorAll('#viewSeg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view,true)));
+
+// Show the right-edge fade only while there are columns off-screen to the right.
+function updateScrollHint(){
+  const more=tableWrap.scrollLeft+tableWrap.clientWidth<tableWrap.scrollWidth-2;
+  tableFade.classList.toggle('has-more',more);
+}
+tableWrap.addEventListener('scroll',updateScrollHint,{passive:true});
+window.addEventListener('resize',updateScrollHint);
 
 function visibleRows(){
   return [...tb.rows].filter(r=>!r.classList.contains('is-hidden'));
@@ -693,6 +741,7 @@ function applyFilters(){
     if(ok)shown++;
   });
   countEl.textContent=`${shown} / ${total}`;
+  updateScrollHint();
   emptyEl.style.display=shown?'none':'block';
   renderCards();
   draw();
