@@ -6,12 +6,17 @@
   },
   "DaisyRose-27B-Q4_K_XL": {
     "file": "DaisyRose-27B_Q4_K_XL.html",
-    "digest": "84c0267b28fa25497850ae46442d7250b01aaf58cf8881ff212f023e8784f45d",
+    "digest": "c47e470088e182591a63f29255e8edd4d0a6af645bbb57ada160a5afa881b801",
     "redacted": true
   },
   "DaisyRose-27B-Q4_K_XL-maxtok65536": {
     "file": "DaisyRose-27B_Q4_K_XL-2.html",
     "digest": "c1176ad596b3b9d2a4ea75e9bb72a5de3e7e05441015f1017494565e4c22b209",
+    "redacted": true
+  },
+  "DaisyRose-27B-Q4_K_XL-xhigh": {
+    "file": "DaisyRose-27B_Q4_K_XL-3.html",
+    "digest": "5304227d65aebbee9beed9e7e7be60fe5b65d93c19e1b94a5bae7ade70bf0f00",
     "redacted": true
   },
   "Flint-Q4": {
@@ -56,7 +61,7 @@
   },
   "Muse-Glimmer-30B-UD-Q4_K_XL": {
     "file": "Muse-Glimmer-30B_UD-Q4_K_XL-2.html",
-    "digest": "3bce2328e93fa93edcec6bca8f1e5cc867105aeff35fd2985a75a44f70f83351",
+    "digest": "d0c0df78a4c935098ec9b7b92538f5ab1f9028a30b55b183f4d6e1ae23482e8c",
     "redacted": true
   },
   "Nemotron-3.5-Bolt-74B-A9B-24GB-medium": {
@@ -126,7 +131,12 @@
   },
   "Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL": {
     "file": "Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf-3.html",
-    "digest": "1013137bebcee032dcacf1d59cd9ec14c581e94bf0f6314f88b44ffccc6577e3",
+    "digest": "5ccb27bef8ac7af05ba50937dc8d2606d7a594d014884d0a866ae33093c92a62",
+    "redacted": true
+  },
+  "Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-xhigh": {
+    "file": "Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf-4.html",
+    "digest": "5fafefebbb1418df71ef64b7519ec32891bff49a6b2875c9fb08c4603eb54219",
     "redacted": true
   },
   "Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M": {
@@ -141,7 +151,7 @@
   },
   "Qwen3.8-Flash-Next-UD-IQ4_XS": {
     "file": "Qwen3.8-Flash-Next_UD-IQ4_XS-2.html",
-    "digest": "b233e13565b0fb19348e80a5a5a4a635674f2fdebd0352824d2076bfedaa0968",
+    "digest": "07375b18048ce8eecc3bd9e99efdb82f32a47567344d59ce24df779f1a2d88d9",
     "redacted": true
   },
   "Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh": {
