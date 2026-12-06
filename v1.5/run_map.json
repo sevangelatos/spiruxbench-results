@@ -34,14 +34,34 @@
     "digest": "0761cc1cc3661eaaf81c66f7130602e53096835d9aff0aa7e22f293a9f2c487b",
     "redacted": true
   },
+  "Inkling-2-Mini": {
+    "file": "Inkling-2-Mini_Q8_0-2.html",
+    "digest": "d3e4047b2d2cc1db3f4ff2658e24d67f68457ec40e42dfded8deb6032e7084f3",
+    "redacted": true
+  },
   "Inkling-2-Mini-Q8": {
     "file": "Inkling-2-Mini_Q8_0.html",
     "digest": "17c7228c99a1ce72181fc358f9eab7156d2f8d44037fbfa6a118d2205c59a3b2",
     "redacted": true
   },
+  "Inkling-2-Mini-max": {
+    "file": "Inkling-2-Mini_Q8_0-3.html",
+    "digest": "f4dc326f3db9fa833b7cf41ded3585846232ff31a4824fb0f67c2d90a0e9d01b",
+    "redacted": true
+  },
   "MiniCPM-V-4.7-35B-A3B-Q4": {
     "file": "MiniCPM-V-4.7-35B-A3B_Q4_K_M.html",
     "digest": "0ab4df7d9bf5af37192d617d4d5f0eee6f635e82393f68dc97d61fa24719cce0",
+    "redacted": true
+  },
+  "Muse-Glimmer-30B-UD-Q4_K_XL": {
+    "file": "Muse-Glimmer-30B_UD-Q4_K_XL-2.html",
+    "digest": "3bce2328e93fa93edcec6bca8f1e5cc867105aeff35fd2985a75a44f70f83351",
+    "redacted": true
+  },
+  "Nemotron-3.5-Bolt-74B-A9B-24GB-medium": {
+    "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-3.html",
+    "digest": "cad6a39ba7391cfa4d2dd9a73c00aacb10edab2c5e52538bd84fdfe81360a89e",
     "redacted": true
   },
   "Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_XL": {
@@ -122,6 +142,11 @@
   "Qwen3.8-Flash-Next-UD-IQ4_XS": {
     "file": "Qwen3.8-Flash-Next_UD-IQ4_XS-2.html",
     "digest": "b233e13565b0fb19348e80a5a5a4a635674f2fdebd0352824d2076bfedaa0968",
+    "redacted": true
+  },
+  "Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh": {
+    "file": "Qwen3.8-Flash-Next_UD-IQ4_XS-3.html",
+    "digest": "6e9d098cd0f8266748926e74df32802511afaec6f93226019eb6dafd16743300",
     "redacted": true
   },
   "Qwen3.8-Flash-Next-UD3.1-IQ4_XS": {
