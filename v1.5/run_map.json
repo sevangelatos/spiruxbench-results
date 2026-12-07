@@ -4,6 +4,11 @@
     "digest": "f403f4e54e298078637e478baf89fc47aac1aa4df1d5c6cd287aed4e3e30aa0a",
     "redacted": true
   },
+  "Bonsai-2.5-27B-PTQ1_0-xhigh": {
+    "file": "Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf.html",
+    "digest": "8ff278ad3764c129e144951afd711bb9f14a4a1faae83c8a37b6fda043a8e986",
+    "redacted": true
+  },
   "DaisyRose-27B-Q4_K_XL": {
     "file": "DaisyRose-27B_Q4_K_XL.html",
     "digest": "c47e470088e182591a63f29255e8edd4d0a6af645bbb57ada160a5afa881b801",
@@ -47,6 +52,11 @@
   "Inkling-2-Mini-Q8": {
     "file": "Inkling-2-Mini_Q8_0.html",
     "digest": "17c7228c99a1ce72181fc358f9eab7156d2f8d44037fbfa6a118d2205c59a3b2",
+    "redacted": true
+  },
+  "Inkling-2-Mini-Q8_0-high": {
+    "file": "Inkling-2-Mini_Q8_0-4.html",
+    "digest": "6f71772f76bb78a0c47f72950e50e2a83d10157ccc076911b665ddf80aaf4209",
     "redacted": true
   },
   "Inkling-2-Mini-max": {
@@ -177,6 +187,11 @@
   "Swift-1.5-Qwen3.8-27B-IQ4_NL_xhigh": {
     "file": "Swift-1.5-Qwen3.8-27B_IQ4_NL.html",
     "digest": "c55cdef1b7e8b250332fd76a24211730b09566abcc8d2966862bf6370f737203",
+    "redacted": true
+  },
+  "Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-xhigh": {
+    "file": "Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO_IQ3_S.html",
+    "digest": "a7e9b36dfcb50170888610b2cf576561e66e6057c469d82c08a2c1988607c5ea",
     "redacted": true
   },
   "XYZAILab_XYZ-Aquila-mini-Q5_K_M": {
