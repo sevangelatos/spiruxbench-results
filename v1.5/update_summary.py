@@ -83,7 +83,8 @@ def totals_path(run_dir: str) -> str:
     return os.path.join(run_dir, "report.json")
 
 
-def load_report(run_dir: str, challenges_dir: Path) -> tuple[dict, bytes]:
+def load_report(run_dir: str, challenges_dir: Path, *,
+                use_current_weights: bool = False) -> tuple[dict, bytes]:
     """Return one report snapshot and its stable digest input."""
     run_path = Path(run_dir)
     try:
@@ -109,7 +110,8 @@ def load_report(run_dir: str, challenges_dir: Path) -> tuple[dict, bytes]:
                 if isinstance(c, dict) and isinstance(c.get("id"), str)}
     requested = (saved.get("model") or {}).get("requested")
     data = report.build_report(run_path, challenges_dir, requested, scores=scores,
-                               manifest_fallback=metadata)
+                               manifest_fallback=metadata,
+                               use_current_weights=use_current_weights)
     stable = {key: value for key, value in data.items() if key != "generated_at"}
     return data, json.dumps(stable, sort_keys=True).encode()
 
@@ -336,7 +338,11 @@ def render_index(rows: list) -> str:
                                       score_per_1k if score_per_1k is not None else -1, round(r["pct"], 2),
                                       logo, r["artifact"]]))
         basis = ratios.get("basis") or "standard"
-        is_est = bool(ratios.get("incomplete_output_tasks") or (estimate is not None))
+        error_tasks = ratios.get("error_tasks") or []
+        errors_tag = ""
+        if error_tasks:
+            errors_tag = (f' <small title="Infrastructure failures: '
+                          f'{html.escape(", ".join(error_tasks), quote=True)}">errors</small>')
         bar = round(r["pct"], 1)
         avg_time_str = f"{report.compact(avg_time)}s" if avg_time is not None else '—'
         def ratio_cell(value, reason):
@@ -349,12 +355,6 @@ def render_index(rows: list) -> str:
                 if ratios.get("basis") == "mixed":
                     label += f'; mixed protocol: {ratios["comparison_note"]}'
                     tag = " <small>mixed</small>"
-                if reason == "output_unavailable" and ratios.get("incomplete_output_tasks"):
-                    label += f'; incomplete usage evidence for {ratios["incomplete_output_tasks"]} tasks; recorded tokens may undercount generation'
-                    if estimate is not None:
-                        tag = " <small>legacy est.</small>"
-                    else:
-                        tag += " <small>est.</small>"
                 return f'<td class="n" title="{html.escape(label, quote=True)}">{value:.3f}{tag}</td>\n'
             tooltip = html.escape(ratios.get(reason, "No verified comparison evidence"), quote=True)
             return f'<td class="n muted" title="{tooltip}">—</td>\n'
@@ -364,12 +364,12 @@ def render_index(rows: list) -> str:
         search_blob = html.escape(f"{run_label} {sub_label} {r['run_id']} {basis}".lower(), quote=True)
         body.append(
             f'<tr data-s="{data}" data-basis="{html.escape(basis, quote=True)}" '
-            f'data-est="{"1" if is_est else "0"}" data-challenges="{r["challenges"]}" '
+            f'data-errors="{"1" if error_tasks else "0"}" data-challenges="{r["challenges"]}" '
             f'data-max="{r["max_possible"]:.2f}" data-sub="{html.escape(sub_label, quote=True)}" '
             f'data-search="{search_blob}">'
             f'<td class="rank-cell"><span class="rank-badge{rank_cls}">{i}</span></td>\n'
             f'<td class="run-col"><div class="run-cell">{logo_img}'
-            f'<div class="run-meta"><a href="{href}">{html.escape(run_label)}</a>'
+            f'<div class="run-meta"><a href="{href}">{html.escape(run_label)}</a>{errors_tag}'
             f'<div class="m" title="{html.escape(sub_label, quote=True)}">{html.escape(sub_label)}</div></div></div></td>\n'
             f'<td class="n"><span class="pill pill-pass">{r["passed"]}</span></td>'
             f'<td class="n"><span class="pill pill-fail">{r["failed"]}</span></td>'
@@ -876,7 +876,7 @@ body.view-table .cards-wrap{{display:none}}
 
   <details class="notes">
     <summary>Scoring &amp; efficiency notes <span>▾</span></summary>
-    <p>Click any column header to sort. Efficiency divides points by total agent wall time or recorded output tokens over the same tasks. Mixed rows combine attempts outside the original protocol. Legacy rows use the fixed historical 78-task weights and may combine settings. Token estimates can look too efficient when usage was not recorded. Context footprint is a separate estimate. Hover over a ratio cell for task and suite details.</p>
+    <p>Click any column header to sort. Efficiency divides points by total agent wall time or recorded output tokens over the same tasks. Mixed rows combine attempts outside the original protocol. Legacy rows use the fixed historical 78-task weights and may combine settings. Runs tagged errors contain attempts that ended in infrastructure failures; their efficiency ratios are withheld. Context footprint is a separate estimate. Hover over a ratio cell for task and suite details.</p>
   </details>
 </div>
 
@@ -1200,6 +1200,9 @@ def main() -> int:
                     help="accept every new or updated run")
     ap.add_argument("--no-redact", action="store_true",
                     help="keep the prompt, logs, and task links (do not redact)")
+    ap.add_argument("--current-weights", action="store_true",
+                    help="score with the current challenge manifest weights instead of "
+                         "the frozen weights recorded per run")
     args = ap.parse_args()
     # Redaction is the default; --no-redact opts out and keeps the sensitive parts.
     redact = not args.no_redact
@@ -1217,7 +1220,8 @@ def main() -> int:
     reports, digests = {}, {}
     for run_id, run_dir in runs:
         try:
-            data, raw = load_report(run_dir, args.challenges)
+            data, raw = load_report(run_dir, args.challenges,
+                                    use_current_weights=args.current_weights)
         except (OSError, ValueError) as exc:
             print(f"{run_id}: cannot load run data: {exc}", file=sys.stderr)
             return 2
