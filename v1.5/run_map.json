@@ -56,7 +56,7 @@
   },
   "Inkling-2-Mini-Q8_0-high": {
     "file": "Inkling-2-Mini_Q8_0-4.html",
-    "digest": "6f71772f76bb78a0c47f72950e50e2a83d10157ccc076911b665ddf80aaf4209",
+    "digest": "e54a6a83cad70cd78d33406481017fddf94b64bf9e6b245f2843a67cf4b7bac9",
     "redacted": true
   },
   "Inkling-2-Mini-max": {
@@ -72,6 +72,11 @@
   "Muse-Glimmer-30B-UD-Q4_K_XL": {
     "file": "Muse-Glimmer-30B_UD-Q4_K_XL-2.html",
     "digest": "d0c0df78a4c935098ec9b7b92538f5ab1f9028a30b55b183f4d6e1ae23482e8c",
+    "redacted": true
+  },
+  "Nemotron-3.5-Bolt-74B-A9B-24GB-high": {
+    "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-4.html",
+    "digest": "2381edc1621d0a38de4e594c24b8121d90b81d1d58970856589aa622d6fec16b",
     "redacted": true
   },
   "Nemotron-3.5-Bolt-74B-A9B-24GB-medium": {
@@ -184,6 +189,16 @@
     "digest": "45212d50ed155645caf078baef8c4d0cfece3ceae12f8052947bbfde7939a07c",
     "redacted": true
   },
+  "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-high": {
+    "file": "Swift-1.5-Qwen3.8-27B-GSQ-RCO_IQ3_S.html",
+    "digest": "fd7246f714f83b616cdca54c2ba6ef60dac9a6833eccc03a1be8979a880f2ab4",
+    "redacted": true
+  },
+  "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-xhigh": {
+    "file": "Swift-1.5-Qwen3.8-27B-GSQ-RCO_IQ3_S-2.html",
+    "digest": "026561fc94a1022b0af88da9c596a425674807552780c64507d175e5dcea9ed6",
+    "redacted": true
+  },
   "Swift-1.5-Qwen3.8-27B-IQ4_NL_xhigh": {
     "file": "Swift-1.5-Qwen3.8-27B_IQ4_NL.html",
     "digest": "c55cdef1b7e8b250332fd76a24211730b09566abcc8d2966862bf6370f737203",
@@ -201,7 +216,7 @@
   },
   "gemma-4-31B-it-UD-Q4_K_XL": {
     "file": "gemma-4-31B-it_UD-Q4_K_XL.html",
-    "digest": "326ad453736ead95471685ec2bfc081d830c7a006e7261e949b64dd570fa05f3",
+    "digest": "3fc8d65bcc2293acab955b75fc6980d50450418e70d71162ef7172e771333a04",
     "redacted": true
   },
   "gemma26b_Q6": {
