@@ -1,0 +1,917 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>AD-100 run scores</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#090d13;
+  --bg-elev:#0f1520;
+  --surface:#131b27;
+  --surface-2:#1a2434;
+  --surface-hover:#1f2c40;
+  --border:#233044;
+  --border-subtle:#1b2535;
+  --text:#edf2f7;
+  --text-muted:#8fa1b8;
+  --text-faint:#657790;
+  --accent:#4ea1ff;
+  --accent-soft:rgba(78,161,255,.14);
+  --accent-border:rgba(78,161,255,.35);
+  --green:#34d399;
+  --green-soft:rgba(52,211,153,.14);
+  --amber:#fbbf24;
+  --amber-soft:rgba(251,191,36,.15);
+  --red:#f87171;
+  --red-soft:rgba(248,113,113,.14);
+  --purple:#a78bfa;
+  --radius:14px;
+  --radius-sm:9px;
+  --rank-w:2.75rem;
+  --shadow:0 8px 30px rgba(0,0,0,.35);
+  --font-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f7fb;
+  --bg-elev:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#eef3f9;
+  --surface-hover:#e8eff8;
+  --border:#d6e0ec;
+  --border-subtle:#e6edf5;
+  --text:#0f172a;
+  --text-muted:#475569;
+  --text-faint:#64748b;
+  --accent:#2563eb;
+  --accent-soft:rgba(37,99,235,.10);
+  --accent-border:rgba(37,99,235,.28);
+  --green:#059669;
+  --green-soft:rgba(5,150,105,.12);
+  --amber:#b45309;
+  --amber-soft:rgba(217,119,6,.14);
+  --red:#dc2626;
+  --red-soft:rgba(220,38,38,.11);
+  --purple:#7c3aed;
+  --shadow:0 6px 24px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 500px at 15% -10%,var(--accent-soft),transparent 60%),var(--bg);
+  color:var(--text);
+  font:14px/1.5 var(--font-sans);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.page{max-width:1600px;margin:0 auto;padding:1.75rem 1.5rem 3rem}
+
+/* Top bar */
+.topbar{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  flex-wrap:wrap;margin-bottom:1.25rem;
+}
+.brand h1{
+  font-size:1.55rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 .35rem;
+  display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;
+}
+.badge-suite{
+  font-size:.72rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-border);
+  padding:.18rem .55rem;border-radius:999px;
+}
+.subtitle{color:var(--text-muted);margin:0;font-size:.9rem;max-width:72ch}
+.top-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.5rem .9rem;border-radius:999px;font:600 .84rem/1 var(--font-sans);
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  cursor:pointer;transition:background .15s,border-color .15s,transform .1s;
+  text-decoration:none;white-space:nowrap;
+}
+.btn:hover{background:var(--surface-hover);border-color:var(--accent-border);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-primary{
+  background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent);
+}
+.btn-primary:hover{background:rgba(78,161,255,.22)}
+.btn-icon{padding:.5rem .7rem}
+
+/* KPI strip */
+.kpis{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;
+  margin-bottom:1.15rem;
+}
+.kpi{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:.95rem 1.05rem;box-shadow:var(--shadow);min-width:0;
+}
+.kpi-label{font-size:.73rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:.35rem}
+.kpi-val{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi-sub{font-size:.79rem;color:var(--text-muted);margin-top:.28rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-val.accent{color:var(--green)}
+
+/* Cards / panels */
+.panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin-bottom:1.15rem;overflow:hidden;
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
+  padding:.85rem 1.05rem;border-bottom:1px solid var(--border-subtle);background:var(--bg-elev);
+}
+.panel-title{font-size:.92rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
+.panel-hint{font-size:.78rem;color:var(--text-muted)}
+
+/* Segmented controls */
+.seg{
+  display:inline-flex;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap;
+}
+.seg button{
+  border:0;background:transparent;color:var(--text-muted);font:600 .78rem/1 var(--font-sans);
+  padding:.38rem .72rem;border-radius:999px;cursor:pointer;transition:background .15s,color .15s;
+  white-space:nowrap;
+}
+.seg button:hover{color:var(--text)}
+.seg button.active{background:var(--accent);color:#fff}
+
+/* Chart */
+.chart-wrap{overflow-x:auto;padding:.4rem .6rem .5rem}
+#chart{position:relative;height:430px}
+.bar-icon{position:absolute;pointer-events:none;z-index:4}
+.bar-link{position:absolute;cursor:pointer;z-index:3;border-radius:6px;transition:background .12s}
+.bar-link:hover{background:rgba(52,211,153,.10)}
+
+/* Toolbar */
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
+  padding:.85rem 1.05rem;border-bottom:1px solid var(--border-subtle);background:var(--bg-elev);
+}
+.search-box{
+  position:relative;flex:1 1 240px;max-width:360px;
+}
+.search-box svg{
+  position:absolute;left:.75rem;top:50%;transform:translateY(-50%);
+  color:var(--text-faint);pointer-events:none;
+}
+.search-box input{
+  width:100%;padding:.5rem .8rem .5rem 2.2rem;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  font:inherit;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.toolbar-right{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.result-count{font-size:.8rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.chip-row{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);
+  border-radius:999px;padding:.34rem .7rem;font:600 .76rem/1 var(--font-sans);
+  cursor:pointer;transition:all .15s;
+}
+.chip:hover{color:var(--text);border-color:var(--accent-border)}
+.chip.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border)}
+
+/* Table */
+.table-wrap{overflow-x:auto}
+/* Right-edge fade: shown only while columns sit off-screen (see updateScrollHint). */
+.table-fade{position:relative}
+.table-fade::after{
+  content:"";position:absolute;top:0;right:0;bottom:0;width:1.5rem;z-index:6;
+  pointer-events:none;background:linear-gradient(90deg,transparent,var(--surface));
+  opacity:0;transition:opacity .2s;
+}
+.table-fade.has-more::after{opacity:1}
+body.view-cards .table-fade{display:none}
+table{border-collapse:separate;border-spacing:0;width:100%}
+#t{min-width:960px}
+#t th,#t td{box-sizing:border-box;padding:.6rem .55rem;border-bottom:1px solid var(--border-subtle);text-align:left;vertical-align:middle}
+#t thead th{
+  position:sticky;top:0;background:var(--bg-elev);color:var(--text-muted);
+  font-size:.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.25;
+  cursor:pointer;user-select:none;white-space:normal;border-bottom:1px solid var(--border);
+  transition:color .15s;
+}
+#t thead th.n{max-width:7.4rem}
+#t thead th:hover{color:var(--text)}
+#t thead th.sort-active{color:var(--accent)}
+#t thead th .sort-ind{display:inline-block;margin-left:.25rem;opacity:.85;font-size:.7rem}
+#t tbody tr{transition:background .12s}
+#t tbody tr:hover td{background:var(--surface-hover)}
+#t tbody tr.is-hidden{display:none}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.n{text-align:right;white-space:normal}
+.th-short{display:none}
+.muted{color:var(--text-faint)}
+.d{color:var(--text-muted);font-size:.82em}
+.score-cell strong{font-weight:700;color:var(--text)}
+
+/* Sticky first two columns */
+#t th:nth-child(1),#t td:nth-child(1){
+  position:sticky;left:0;width:var(--rank-w);min-width:var(--rank-w);background:var(--surface);z-index:2;
+  padding:.6rem .4rem;text-align:center;
+}
+#t th.run-col,#t td.run-col{position:sticky;left:var(--rank-w);background:var(--surface);z-index:2}
+#t thead th:nth-child(1),#t thead th.run-col{background:var(--bg-elev);z-index:4}
+#t td.run-col,#t th.run-col{box-shadow:1px 0 0 var(--border)}
+#t tbody tr:hover td:nth-child(1),#t tbody tr:hover td.run-col{background:var(--surface-hover)}
+
+.rank-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.6rem;height:1.6rem;padding:0 .35rem;border-radius:999px;
+  font-size:.76rem;font-weight:700;color:var(--text-muted);background:var(--surface-2);
+}
+.rank-badge.rank-1{background:rgba(251,191,36,.2);color:#fbbf24}
+.rank-badge.rank-2{background:rgba(148,163,184,.22);color:#cbd5e1}
+.rank-badge.rank-3{background:rgba(217,119,6,.22);color:#f59e0b}
+:root[data-theme="light"] .rank-badge.rank-1{color:#b45309}
+:root[data-theme="light"] .rank-badge.rank-2{color:#475569}
+:root[data-theme="light"] .rank-badge.rank-3{color:#9a3412}
+
+.run-cell{display:flex;align-items:center;gap:.6rem;min-width:12rem;max-width:18.5rem}
+.run-logo{flex-shrink:0;border-radius:7px;background:var(--surface-2);padding:3px}
+.run-meta{min-width:0;display:flex;flex-direction:column;gap:.08rem}
+.run-meta a{font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.run-meta a:hover{color:var(--accent)}
+.m{color:var(--text-muted);font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.pill{
+  display:inline-block;min-width:2rem;text-align:center;
+  padding:.14rem .45rem;border-radius:999px;font-size:.78rem;font-weight:600;
+}
+.pill-pass{background:var(--green-soft);color:var(--green)}
+.pill-fail{background:var(--amber-soft);color:var(--amber)}
+.pill-err{background:var(--red-soft);color:var(--red)}
+.pill-err.is-zero{background:transparent;color:var(--text-faint);font-weight:500}
+
+td small{
+  display:inline-block;margin-left:.25rem;padding:.08rem .35rem;border-radius:5px;
+  background:var(--surface-2);border:1px solid var(--border);color:var(--text-muted);
+  font-size:.68rem;font-weight:600;vertical-align:middle;
+}
+
+.bar{min-width:132px;white-space:nowrap}
+.bar-track{
+  display:inline-block;width:68px;height:8px;background:var(--surface-2);
+  border-radius:999px;vertical-align:middle;margin-right:.45rem;overflow:hidden;
+}
+.bar-track i{
+  display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--green));
+}
+.bar b{font-variant-numeric:tabular-nums;font-size:.84rem}
+
+/* Mobile card view */
+.cards-wrap{display:none;padding:.85rem;gap:.75rem;flex-direction:column}
+.run-card{
+  background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:.9rem;display:flex;flex-direction:column;gap:.7rem;
+}
+.run-card-top{display:flex;align-items:center;gap:.65rem}
+.run-card-title{min-width:0;flex:1}
+.run-card-title a{display:block;font-weight:700;color:var(--text);font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.run-card-title .m{font-size:.76rem}
+.run-card-score{text-align:right;flex-shrink:0}
+.run-card-score strong{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--green)}
+.run-card-score span{font-size:.75rem;color:var(--text-muted)}
+.run-card-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;
+}
+.metric-box{
+  background:var(--surface-2);border-radius:8px;padding:.45rem .55rem;
+}
+.metric-box .k{font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted)}
+.metric-box .v{font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:.12rem}
+.run-card-bar{display:flex;align-items:center;gap:.6rem}
+.run-card-bar .bar-track{flex:1;width:auto;margin:0;height:7px}
+
+/* Methodology drawer */
+details.notes{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:.75rem 1rem;color:var(--text-muted);font-size:.84rem;
+}
+details.notes summary{
+  cursor:pointer;font-weight:600;color:var(--text);list-style:none;
+  display:flex;align-items:center;justify-content:space-between;
+}
+details.notes summary::-webkit-details-marker{display:none}
+details.notes p{margin:.65rem 0 0;line-height:1.6}
+
+.empty-state{
+  display:none;padding:2.2rem 1rem;text-align:center;color:var(--text-muted);
+}
+
+/* Mobile sort bar (shown in card view) */
+.mobile-sort{display:none;align-items:center;gap:.45rem}
+.mobile-sort select{
+  background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+  border-radius:999px;padding:.38rem .75rem;font:600 .78rem/1 var(--font-sans);
+}
+
+/* View mode overrides */
+body.view-cards .table-wrap{display:none}
+body.view-cards .cards-wrap{display:flex}
+body.view-cards .mobile-sort{display:flex}
+body.view-table .table-wrap{display:block}
+body.view-table .cards-wrap{display:none}
+
+@media (max-width:960px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .page{padding:1rem .85rem 2.2rem}
+  .brand h1{font-size:1.25rem}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .kpi{padding:.75rem .85rem}
+  .kpi-val{font-size:1.12rem}
+  #chart{min-width:900px}
+  #chart{height:380px}
+  .run-cell{min-width:0;max-width:min(240px,60vw)}
+  .run-cell a,.run-cell .m{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .search-box{max-width:none;flex:1 1 100%}
+}
+/* Narrow screens (<800px): tighter table so more metrics fit. The rank and run
+   columns stay sticky; the remaining columns scroll horizontally. Logos and the
+   model sub-line are dropped here; run names wrap instead of truncating. */
+@media (max-width:800px){
+  :root{--rank-w:1.9rem}
+  #t{min-width:0}
+  #t th,#t td{padding:.45rem .3rem;font-size:.78rem}
+  #t thead th{font-size:.6rem;letter-spacing:.02em;line-height:1.2;padding:.5rem .3rem}
+  #t thead th.n{max-width:none}
+  .th-long{display:none}
+  .th-short{display:inline}
+  #t thead th .sort-ind{margin-left:.12rem;font-size:.6rem}
+  #t th:nth-child(1),#t td:nth-child(1){padding:.45rem .15rem}
+  #t th:last-child,#t td:last-child{padding-right:.6rem}
+  #t .rank-badge{min-width:1.35rem;height:1.35rem;padding:0 .2rem;font-size:.66rem}
+  #t .run-cell{min-width:0;max-width:none;width:7.4rem;gap:0}
+  #t .run-logo{display:none}
+  #t .run-meta a{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:.8rem}
+  #t .run-meta .m{display:none}
+  #t .pill{min-width:1.5rem;padding:.1rem .25rem;font-size:.7rem}
+  #t .score-cell .d{display:block;font-size:.68rem;margin-top:.1rem}
+  #t td small{margin-left:0;margin-top:.15rem;padding:0 .25rem;font-size:.6rem;display:table}
+  #t .bar{min-width:0}
+  #t .bar-track{width:2.25rem;margin-right:.3rem}
+  #t .bar b{font-size:.74rem}
+}
+</style></head><body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <h1>AD-100 Run Scores <span class="badge-suite">Leaderboard</span></h1>
+      <p class="subtitle">Final score = challenge weight × partial score, summed over 77-77 challenges, with maxima from 675.00 to 716.00, varying by run.</p>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-primary" href="trajectories.html">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2v12h12"/><path d="M4.5 10l3-3.5 2.5 2L14 4.5"/></svg>
+        Trajectories &rarr;
+      </a>
+      <a class="btn" href="challenges.html">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="3" rx="1"/><rect x="2" y="7" width="12" height="3" rx="1"/><rect x="2" y="11.5" width="8" height="2.5" rx="1"/></svg>
+        Challenges &rarr;
+      </a>
+      <button class="btn btn-icon" id="themeBtn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg>
+        <span id="themeLabel">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Summary highlights">
+    <div class="kpi">
+      <div class="kpi-label">Top Run</div>
+      <div class="kpi-val accent">578.07 <span class="d">(80.7%)</span></div>
+      <div class="kpi-sub"><a href="Qwen3.8-Flash-Next_UD-IQ4_XS-2.html">Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh</a></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Listed Runs</div>
+      <div class="kpi-val">21</div>
+      <div class="kpi-sub">Up to 77 challenges per run</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Best Speed Efficiency</div>
+      <div class="kpi-val">0.035 <span class="d">pts/s</span></div>
+      <div class="kpi-sub">gemma-4-31B-it-UD-Q4_K_XL</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Best Token Efficiency</div>
+      <div class="kpi-val">0.359 <span class="d">pts/1k</span></div>
+      <div class="kpi-sub">gemma-4-31B-it-UD-Q4_K_XL</div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Score chart">
+    <div class="panel-head">
+      <div>
+        <div class="panel-title">Run Comparison Chart</div>
+        <div class="panel-hint">Click any bar or label to open that run's full report. Syncs with filters &amp; sorting.</div>
+      </div>
+      <div class="seg" id="metricSeg" role="tablist" aria-label="Chart metric">
+        <button type="button" class="active" data-metric="5" data-title="Final score" data-fmt="1">Final Score</button>
+        <button type="button" data-metric="10" data-title="% of max" data-fmt="1">% of Max</button>
+        <button type="button" data-metric="2" data-title="Passed tasks" data-fmt="0">Passed</button>
+        <button type="button" data-metric="8" data-title="Points / agent wall s" data-fmt="3">Pts / s</button>
+        <button type="button" data-metric="9" data-title="Points / 1k output tokens" data-fmt="3">Pts / 1k tok</button>
+      </div>
+    </div>
+    <div class="chart-wrap"><div id="chart"></div></div>
+  </section>
+
+  <section class="panel" aria-label="Leaderboard table">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M11 11l3 3"/></svg>
+        <input id="searchInput" type="search" placeholder="Filter runs or models…" autocomplete="off" aria-label="Filter runs or models">
+      </div>
+      <div class="toolbar-right">
+        <div class="chip-row" id="filterChips" role="group" aria-label="Quick filters">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="full">Full Suite</button>
+          <button type="button" class="chip" data-filter="standard">Standard</button>
+          <button type="button" class="chip" data-filter="mixed">Mixed / Legacy</button>
+        </div>
+        <div class="mobile-sort">
+          <select id="mobileSort" aria-label="Sort runs">
+            <option value="5">Sort: Final score</option>
+            <option value="10">Sort: % of max</option>
+            <option value="2">Sort: Passed</option>
+            <option value="8">Sort: Pts / s</option>
+            <option value="9">Sort: Pts / 1k tok</option>
+            <option value="7">Sort: Avg wall time</option>
+            <option value="6">Sort: Avg context</option>
+            <option value="1">Sort: Run name</option>
+          </select>
+        </div>
+        <div class="seg" id="viewSeg" role="group" aria-label="Layout mode">
+          <button type="button" data-view="table" class="active" title="Table view">Table</button>
+          <button type="button" data-view="cards" title="Card view">Cards</button>
+        </div>
+        <span class="result-count" id="resultCount">21 / 21</span>
+      </div>
+    </div>
+
+    <div class="table-fade" id="tableFade"><div class="table-wrap" id="tableWrap"><table id="t"><thead><tr><th>#</th><th class="run-col">Run</th><th class="n"><span class="th-long">Passed</span><span class="th-short">Pass</span></th><th class="n"><span class="th-long">Failed</span><span class="th-short">Fail</span></th><th class="n"><span class="th-long">Error</span><span class="th-short">Err</span></th><th class="n sort-active">Final score<span class="sort-ind">▼</span></th><th class="n"><span class="th-long">Avg context footprint/task</span><span class="th-short">Avg ctx</span></th><th class="n"><span class="th-long">Avg agent wall time/task</span><span class="th-short">Avg time</span></th><th class="n"><span class="th-long">Points / agent wall s</span><span class="th-short">Pts / s</span></th><th class="n"><span class="th-long">Points / 1k recorded output tokens</span><span class="th-short">Pts / 1k tok</span></th><th>% of max</th></tr></thead>
+<tbody>
+<tr data-s="[1, &quot;Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh&quot;, 62, 15, 0, 578.07, 63579, 564, 0.013305904016572681, 0.1708356384286579, 80.74, &quot;qwen.svg&quot;, &quot;Qwen3.8-Flash-Next_UD-IQ4_XS-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS" data-search="qwen3.8-flash-next-ud-iq4_xs-xhigh unsloth/qwen3.8-flash-next-gguf:ud-iq4_xs qwen3.8-flash-next-ud-iq4_xs-xhigh declared"><td class="rank-cell"><span class="rank-badge rank-1">1</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.8-Flash-Next_UD-IQ4_XS-2.html">Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh</a><div class="m" title="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS">unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS</div></div></div></td>
+<td class="n"><span class="pill pill-pass">62</span></td><td class="n"><span class="pill pill-fail">15</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>578.07</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">63.6k</td>
+<td class="n" title="77 tasks with timing data">564s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.013</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.171</td>
+<td class="bar" title="62/77 challenges passed"><div class="bar-track"><i style="width:80.7%"></i></div><b>80.7%</b></td></tr>
+<tr data-s="[2, &quot;Qwen3.8-Flash-Next-UD-IQ4_XS-medium&quot;, 59, 18, 0, 524.83, 50217, 443, 0.01538300329452593, 0.1999529858553717, 73.3, &quot;qwen.svg&quot;, &quot;Qwen3.8-Flash-Next_UD-IQ4_XS.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS" data-search="qwen3.8-flash-next-ud-iq4_xs-medium unsloth/qwen3.8-flash-next-gguf:ud-iq4_xs qwen3.8-flash-next-ud-iq4_xs declared"><td class="rank-cell"><span class="rank-badge rank-2">2</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.8-Flash-Next_UD-IQ4_XS.html">Qwen3.8-Flash-Next-UD-IQ4_XS-medium</a><div class="m" title="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS">unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS</div></div></div></td>
+<td class="n"><span class="pill pill-pass">59</span></td><td class="n"><span class="pill pill-fail">18</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>524.83</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">50.2k</td>
+<td class="n" title="77 tasks with timing data">443s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.015</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.200</td>
+<td class="bar" title="59/77 challenges passed"><div class="bar-track"><i style="width:73.3%"></i></div><b>73.3%</b></td></tr>
+<tr data-s="[3, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-high-64k&quot;, 55, 22, 0, 496.52, 69643, 276, 0.02333732844519646, 0.20386657737773856, 69.35, &quot;qwen.svg&quot;, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-3.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="/mnt/scratch/hugginface/huggingface/Qwen4-35B-A3B-UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf" data-search="qwen4-35b-a3b-ud-q4_k_xl-high-64k /mnt/scratch/hugginface/huggingface/qwen4-35b-a3b-ud-q4_k_xl/qwen4-35b-a3b-ud-q4_k_xl-00001-of-00002.gguf qwen4-35b-a3b-ud-q4_k_xl-high-64k declared"><td class="rank-cell"><span class="rank-badge rank-3">3</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-3.html">Qwen4-35B-A3B-UD-Q4_K_XL-high-64k</a><div class="m" title="/mnt/scratch/hugginface/huggingface/Qwen4-35B-A3B-UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf">/mnt/scratch/hugginface/huggingface/Qwen4-35B-A3B-UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf</div></div></div></td>
+<td class="n"><span class="pill pill-pass">55</span></td><td class="n"><span class="pill pill-fail">22</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>496.52</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">69.6k</td>
+<td class="n" title="77 tasks with timing data">276s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.023</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.204</td>
+<td class="bar" title="55/77 challenges passed"><div class="bar-track"><i style="width:69.3%"></i></div><b>69.3%</b></td></tr>
+<tr data-s="[4, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-xhigh&quot;, 53, 24, 0, 492.43, 66687, 486, 0.013163663290374493, 0.11267919865450843, 68.77, &quot;qwen.svg&quot;, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="Qwen4-35B-A3B-UD-Q4_K_XL" data-search="qwen4-35b-a3b-ud-q4_k_xl-xhigh qwen4-35b-a3b-ud-q4_k_xl qwen4-35b-a3b-ud-q4_k_xl-xhigh declared"><td class="rank-cell"><span class="rank-badge">4</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-2.html">Qwen4-35B-A3B-UD-Q4_K_XL-xhigh</a><div class="m" title="Qwen4-35B-A3B-UD-Q4_K_XL">Qwen4-35B-A3B-UD-Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">53</span></td><td class="n"><span class="pill pill-fail">24</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>492.43</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">66.7k</td>
+<td class="n" title="77 tasks with timing data">486s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.013</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.113</td>
+<td class="bar" title="53/77 challenges passed"><div class="bar-track"><i style="width:68.8%"></i></div><b>68.8%</b></td></tr>
+<tr data-s="[5, &quot;Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-xhigh&quot;, 57, 20, 0, 485.95, 50369, 552, 0.011429599593572426, 0.17988427734790718, 67.87, &quot;ukisai.svg&quot;, &quot;Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO_IQ3_S.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S" data-search="swift-1.5-qwen3.8-flash-next-gsq-rco-iq3_s-xhigh ukisai/swift-1.5-qwen3.8-flash-next-gsq-rco-gguf:iq3_s swift-1.5-qwen3.8-flash-next-gsq-rco-iq3_s-xhigh declared"><td class="rank-cell"><span class="rank-badge">5</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/ukisai.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO_IQ3_S.html">Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-xhigh</a><div class="m" title="ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S">ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S</div></div></div></td>
+<td class="n"><span class="pill pill-pass">57</span></td><td class="n"><span class="pill pill-fail">20</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>485.95</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">50.4k</td>
+<td class="n" title="77 tasks with timing data">552s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.011</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.180</td>
+<td class="bar" title="57/77 challenges passed"><div class="bar-track"><i style="width:67.9%"></i></div><b>67.9%</b></td></tr>
+<tr data-s="[6, &quot;Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-xhigh&quot;, 56, 21, 0, 477.12, 72497, 548, 0.011316040376058973, 0.11165896257853863, 66.64, &quot;qwen.svg&quot;, &quot;Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="Qwen3.8-27B-unsloth-UD3-Q4_K_XL" data-search="qwen3.8-27b-unsloth-ud3.0-q4_k_xl-xhigh qwen3.8-27b-unsloth-ud3-q4_k_xl qwen3.8-27b-unsloth-ud3.0-q4_k_xl-xhigh declared"><td class="rank-cell"><span class="rank-badge">6</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf-2.html">Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-xhigh</a><div class="m" title="Qwen3.8-27B-unsloth-UD3-Q4_K_XL">Qwen3.8-27B-unsloth-UD3-Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">56</span></td><td class="n"><span class="pill pill-fail">21</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>477.12</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">72.5k</td>
+<td class="n" title="77 tasks with timing data">548s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.011</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.112</td>
+<td class="bar" title="56/77 challenges passed"><div class="bar-track"><i style="width:66.6%"></i></div><b>66.6%</b></td></tr>
+<tr data-s="[7, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-high&quot;, 51, 26, 0, 467.65, 40958, 267, 0.022777417893655054, 0.2023126763719646, 65.31, &quot;qwen.svg&quot;, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="Qwen4-35B-A3B-UD-Q4_K_XL" data-search="qwen4-35b-a3b-ud-q4_k_xl-high qwen4-35b-a3b-ud-q4_k_xl qwen4-35b-a3b-ud-q4_k_xl-high declared"><td class="rank-cell"><span class="rank-badge">7</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf.html">Qwen4-35B-A3B-UD-Q4_K_XL-high</a><div class="m" title="Qwen4-35B-A3B-UD-Q4_K_XL">Qwen4-35B-A3B-UD-Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">51</span></td><td class="n"><span class="pill pill-fail">26</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>467.65</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">41.0k</td>
+<td class="n" title="77 tasks with timing data">267s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.023</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.202</td>
+<td class="bar" title="51/77 challenges passed"><div class="bar-track"><i style="width:65.3%"></i></div><b>65.3%</b></td></tr>
+<tr data-s="[8, &quot;DaisyRose-27B-Q4_K_XL-medium&quot;, 53, 24, 0, 459.42, 56096, 456, 0.013072011654341782, 0.13493394940222872, 64.17, &quot;daisyrose.svg&quot;, &quot;DaisyRose-27B_Q4_K_XL.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL" data-search="daisyrose-27b-q4_k_xl-medium radixark/daisyrose-27b-gguf:q4_k_xl daisyrose-27b-q4_k_xl declared"><td class="rank-cell"><span class="rank-badge">8</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/daisyrose.svg" width="32" height="32" alt=""><div class="run-meta"><a href="DaisyRose-27B_Q4_K_XL.html">DaisyRose-27B-Q4_K_XL-medium</a><div class="m" title="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL">RadixArk/DaisyRose-27B-GGUF:Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">53</span></td><td class="n"><span class="pill pill-fail">24</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>459.42</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">56.1k</td>
+<td class="n" title="77 tasks with timing data">456s</td>
+<td class="n" title="77 tasks; suite 31f62d652d33">0.013</td>
+<td class="n" title="77 tasks; suite 31f62d652d33">0.135</td>
+<td class="bar" title="53/77 challenges passed"><div class="bar-track"><i style="width:64.2%"></i></div><b>64.2%</b></td></tr>
+<tr data-s="[9, &quot;Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-medium&quot;, 57, 20, 0, 457.2, 63264, 410, 0.014490411037053235, 0.14833396815426733, 63.85, &quot;qwen.svg&quot;, &quot;Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="Qwen3.8-27B-unsloth-UD3-Q4_K_XL" data-search="qwen3.8-27b-unsloth-ud3.0-q4_k_xl-medium qwen3.8-27b-unsloth-ud3-q4_k_xl qwen3.8-27b-unsloth-ud3.0-q4_k_xl declared"><td class="rank-cell"><span class="rank-badge">9</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf.html">Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-medium</a><div class="m" title="Qwen3.8-27B-unsloth-UD3-Q4_K_XL">Qwen3.8-27B-unsloth-UD3-Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">57</span></td><td class="n"><span class="pill pill-fail">20</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>457.20</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">63.3k</td>
+<td class="n" title="77 tasks with timing data">410s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.014</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.148</td>
+<td class="bar" title="57/77 challenges passed"><div class="bar-track"><i style="width:63.8%"></i></div><b>63.8%</b></td></tr>
+<tr data-s="[10, &quot;Inkling-2-Mini-medium&quot;, 48, 29, 0, 452.17, 44378, 381, 0.015409926013270585, 0.14205861922823534, 63.15, &quot;thinking-machines-inkling.svg&quot;, &quot;Inkling-2-Mini_Q8_0.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="ggml-org/Inkling-2-Mini-GGUF:Q8_0" data-search="inkling-2-mini-medium ggml-org/inkling-2-mini-gguf:q8_0 inkling-2-mini declared"><td class="rank-cell"><span class="rank-badge">10</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/thinking-machines-inkling.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Inkling-2-Mini_Q8_0.html">Inkling-2-Mini-medium</a><div class="m" title="ggml-org/Inkling-2-Mini-GGUF:Q8_0">ggml-org/Inkling-2-Mini-GGUF:Q8_0</div></div></div></td>
+<td class="n"><span class="pill pill-pass">48</span></td><td class="n"><span class="pill pill-fail">29</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>452.17</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">44.4k</td>
+<td class="n" title="77 tasks with timing data">381s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.015</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.142</td>
+<td class="bar" title="48/77 challenges passed"><div class="bar-track"><i style="width:63.1%"></i></div><b>63.1%</b></td></tr>
+<tr data-s="[11, &quot;Muse-Glimmer-30B-UD-Q4_K_XL-high&quot;, 47, 30, 0, 434.8, 36150, 185, 0.03054014188382384, 0.21577414184122637, 60.73, &quot;meta.svg&quot;, &quot;Muse-Glimmer-30B_UD-Q4_K_XL.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL" data-search="muse-glimmer-30b-ud-q4_k_xl-high unsloth/muse-glimmer-30b-gguf:ud-q4_k_xl muse-glimmer-30b-ud-q4_k_xl declared"><td class="rank-cell"><span class="rank-badge">11</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/meta.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Muse-Glimmer-30B_UD-Q4_K_XL.html">Muse-Glimmer-30B-UD-Q4_K_XL-high</a><div class="m" title="unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL">unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">47</span></td><td class="n"><span class="pill pill-fail">30</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>434.80</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">36.1k</td>
+<td class="n" title="77 tasks with timing data">185s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.031</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.216</td>
+<td class="bar" title="47/77 challenges passed"><div class="bar-track"><i style="width:60.7%"></i></div><b>60.7%</b></td></tr>
+<tr data-s="[12, &quot;Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-xhigh&quot;, 52, 25, 0, 425.9, 67292, 498, 0.011097503778206261, 0.11539634947617806, 59.48, &quot;ukisai.svg&quot;, &quot;Swift-1.5-Qwen3.8-27B-GSQ-RCO_IQ3_S.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S" data-search="swift-1.5-qwen3.8-27b-gsq-rco-iq3_s-xhigh ukisai/swift-1.5-qwen3.8-27b-gsq-rco-gguf:iq3_s swift-1.5-qwen3.8-27b-gsq-rco-iq3_s-xhigh declared"><td class="rank-cell"><span class="rank-badge">12</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/ukisai.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Swift-1.5-Qwen3.8-27B-GSQ-RCO_IQ3_S.html">Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-xhigh</a><div class="m" title="ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S">ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S</div></div></div></td>
+<td class="n"><span class="pill pill-pass">52</span></td><td class="n"><span class="pill pill-fail">25</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>425.90</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">67.3k</td>
+<td class="n" title="77 tasks with timing data">498s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.011</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.115</td>
+<td class="bar" title="52/77 challenges passed"><div class="bar-track"><i style="width:59.5%"></i></div><b>59.5%</b></td></tr>
+<tr data-s="[13, &quot;DaisyRose-27B-Q4_K_XL-xhigh&quot;, 54, 23, 0, 419.88, 78860, 518, 0.010528301981414521, 0.09648058140881526, 58.64, &quot;daisyrose.svg&quot;, &quot;DaisyRose-27B_Q4_K_XL-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL" data-search="daisyrose-27b-q4_k_xl-xhigh radixark/daisyrose-27b-gguf:q4_k_xl daisyrose-27b-q4_k_xl-xhigh declared"><td class="rank-cell"><span class="rank-badge">13</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/daisyrose.svg" width="32" height="32" alt=""><div class="run-meta"><a href="DaisyRose-27B_Q4_K_XL-2.html">DaisyRose-27B-Q4_K_XL-xhigh</a><div class="m" title="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL">RadixArk/DaisyRose-27B-GGUF:Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">54</span></td><td class="n"><span class="pill pill-fail">23</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>419.88</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">78.9k</td>
+<td class="n" title="77 tasks with timing data">518s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.011</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.096</td>
+<td class="bar" title="54/77 challenges passed"><div class="bar-track"><i style="width:58.6%"></i></div><b>58.6%</b></td></tr>
+<tr data-s="[14, &quot;Inkling-2-Mini-Q8_0-high&quot;, 53, 24, 0, 415.85, 56267, 471, 0.011460121752598064, 0.11103987635949417, 58.08, &quot;thinking-machines-inkling.svg&quot;, &quot;Inkling-2-Mini_Q8_0-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="ggml-org/Inkling-2-Mini-GGUF:Q8_0" data-search="inkling-2-mini-q8_0-high ggml-org/inkling-2-mini-gguf:q8_0 inkling-2-mini-q8_0-high declared"><td class="rank-cell"><span class="rank-badge">14</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/thinking-machines-inkling.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Inkling-2-Mini_Q8_0-2.html">Inkling-2-Mini-Q8_0-high</a><div class="m" title="ggml-org/Inkling-2-Mini-GGUF:Q8_0">ggml-org/Inkling-2-Mini-GGUF:Q8_0</div></div></div></td>
+<td class="n"><span class="pill pill-pass">53</span></td><td class="n"><span class="pill pill-fail">24</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>415.85</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">56.3k</td>
+<td class="n" title="77 tasks with timing data">471s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.011</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.111</td>
+<td class="bar" title="53/77 challenges passed"><div class="bar-track"><i style="width:58.1%"></i></div><b>58.1%</b></td></tr>
+<tr data-s="[15, &quot;Bonsai-2.5-27B-PTQ1_0-xhigh&quot;, 49, 28, 0, 381.92, 93846, 500, 0.009914387251020838, 0.06450350582908686, 53.34, &quot;bonsai.svg&quot;, &quot;Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="Ternary-Bonsai-2.5-27B-PTQ1_0-mtp" data-search="bonsai-2.5-27b-ptq1_0-xhigh ternary-bonsai-2.5-27b-ptq1_0-mtp bonsai-2.5-27b-ptq1_0-xhigh declared"><td class="rank-cell"><span class="rank-badge">15</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/bonsai.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf.html">Bonsai-2.5-27B-PTQ1_0-xhigh</a><div class="m" title="Ternary-Bonsai-2.5-27B-PTQ1_0-mtp">Ternary-Bonsai-2.5-27B-PTQ1_0-mtp</div></div></div></td>
+<td class="n"><span class="pill pill-pass">49</span></td><td class="n"><span class="pill pill-fail">28</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>381.92</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">93.8k</td>
+<td class="n" title="77 tasks with timing data">500s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.010</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.065</td>
+<td class="bar" title="49/77 challenges passed"><div class="bar-track"><i style="width:53.3%"></i></div><b>53.3%</b></td></tr>
+<tr data-s="[16, &quot;Ornith-1.5-35B-A3B-Q4_K_M&quot;, 46, 31, 0, 368.45, 61417, 380, 0.012597054931980343, 0.10790021697182997, 51.46, &quot;deepreinforce.svg&quot;, &quot;Ornith-1.5-35B-A3B_Q4_K_M.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="bartowski/Ornith-1.5-35B-A3B-GGUF:Q4_K_M" data-search="ornith-1.5-35b-a3b-q4_k_m bartowski/ornith-1.5-35b-a3b-gguf:q4_k_m ornith-1.5-35b-a3b-q4_k_m declared"><td class="rank-cell"><span class="rank-badge">16</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/deepreinforce.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Ornith-1.5-35B-A3B_Q4_K_M.html">Ornith-1.5-35B-A3B-Q4_K_M</a><div class="m" title="bartowski/Ornith-1.5-35B-A3B-GGUF:Q4_K_M">bartowski/Ornith-1.5-35B-A3B-GGUF:Q4_K_M</div></div></div></td>
+<td class="n"><span class="pill pill-pass">46</span></td><td class="n"><span class="pill pill-fail">31</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>368.45</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">61.4k</td>
+<td class="n" title="77 tasks with timing data">380s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.013</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.108</td>
+<td class="bar" title="46/77 challenges passed"><div class="bar-track"><i style="width:51.5%"></i></div><b>51.5%</b></td></tr>
+<tr data-s="[17, &quot;Nemotron-3.5-Bolt-74B-A9B-24GB-medium&quot;, 43, 34, 0, 361.45, 52123, 275, 0.017091531546867537, 0.12272848737181757, 50.48, &quot;nvidia.svg&quot;, &quot;NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF" data-search="nemotron-3.5-bolt-74b-a9b-24gb-medium nvidia/nvidia-nemotron-3.5-bolt-74b-a9b-24gb-gguf nemotron-3.5-bolt-74b-a9b-24gb-medium declared"><td class="rank-cell"><span class="rank-badge">17</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/nvidia.svg" width="32" height="32" alt=""><div class="run-meta"><a href="NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-2.html">Nemotron-3.5-Bolt-74B-A9B-24GB-medium</a><div class="m" title="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF</div></div></div></td>
+<td class="n"><span class="pill pill-pass">43</span></td><td class="n"><span class="pill pill-fail">34</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>361.45</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">52.1k</td>
+<td class="n" title="77 tasks with timing data">275s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.017</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.123</td>
+<td class="bar" title="43/77 challenges passed"><div class="bar-track"><i style="width:50.5%"></i></div><b>50.5%</b></td></tr>
+<tr data-s="[18, &quot;Groot-19B-A3B-261023-Q5_K_M&quot;, 40, 37, 0, 350.2, 44234, 151, 0.030105567208830498, 0.1405273829764438, 48.91, &quot;groot.svg&quot;, &quot;Groot-19B-A3B-261023-i1_Q5_K_M.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="716.00" data-sub="mradermacher/Groot-19B-A3B-261023-i1-GGUF:Q5_K_M" data-search="groot-19b-a3b-261023-q5_k_m mradermacher/groot-19b-a3b-261023-i1-gguf:q5_k_m groot-19b-a3b-261023-q5_k_m mixed"><td class="rank-cell"><span class="rank-badge">18</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/groot.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Groot-19B-A3B-261023-i1_Q5_K_M.html">Groot-19B-A3B-261023-Q5_K_M</a><div class="m" title="mradermacher/Groot-19B-A3B-261023-i1-GGUF:Q5_K_M">mradermacher/Groot-19B-A3B-261023-i1-GGUF:Q5_K_M</div></div></div></td>
+<td class="n"><span class="pill pill-pass">40</span></td><td class="n"><span class="pill pill-fail">37</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>350.20</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">44.2k</td>
+<td class="n" title="77 tasks with timing data">151s</td>
+<td class="n" title="77 tasks; suite 31f62d652d33; mixed protocol: selective replacement">0.030 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 31f62d652d33; mixed protocol: selective replacement">0.141 <small>mixed</small></td>
+<td class="bar" title="40/77 challenges passed"><div class="bar-track"><i style="width:48.9%"></i></div><b>48.9%</b></td></tr>
+<tr data-s="[19, &quot;Nemotron-3.5-Bolt-74B-A9B-24GB-high&quot;, 44, 33, 0, 335.78, 77776, 377, 0.01239404080677037, 0.07959963027826425, 49.74, &quot;nvidia.svg&quot;, &quot;NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="675.00" data-sub="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF" data-search="nemotron-3.5-bolt-74b-a9b-24gb-high nvidia/nvidia-nemotron-3.5-bolt-74b-a9b-24gb-gguf nemotron-3.5-bolt-74b-a9b-24gb-high mixed"><td class="rank-cell"><span class="rank-badge">19</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/nvidia.svg" width="32" height="32" alt=""><div class="run-meta"><a href="NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.html">Nemotron-3.5-Bolt-74B-A9B-24GB-high</a><div class="m" title="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF</div></div></div></td>
+<td class="n"><span class="pill pill-pass">44</span></td><td class="n"><span class="pill pill-fail">33</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>335.78</strong> <span class="d">/ 675.00</span></td>
+<td class="n" title="77 tasks with context data">77.8k</td>
+<td class="n" title="77 tasks with timing data">377s</td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective replacement">0.012 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective replacement">0.080 <small>mixed</small></td>
+<td class="bar" title="44/77 challenges passed"><div class="bar-track"><i style="width:49.7%"></i></div><b>49.7%</b></td></tr>
+<tr data-s="[20, &quot;gemma-4-31B-it-UD-Q4_K_XL&quot;, 42, 35, 0, 333.12, 18991, 125, 0.034625858825241405, 0.3593015555263141, 46.53, &quot;google.svg&quot;, &quot;gemma-4-31B-it_UD-Q4_K_XL.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="unsloth/gemma-4-31B-it-GGUF:UD-Q4_K_XL" data-search="gemma-4-31b-it-ud-q4_k_xl unsloth/gemma-4-31b-it-gguf:ud-q4_k_xl gemma-4-31b-it-ud-q4_k_xl declared"><td class="rank-cell"><span class="rank-badge">20</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/google.svg" width="32" height="32" alt=""><div class="run-meta"><a href="gemma-4-31B-it_UD-Q4_K_XL.html">gemma-4-31B-it-UD-Q4_K_XL</a><div class="m" title="unsloth/gemma-4-31B-it-GGUF:UD-Q4_K_XL">unsloth/gemma-4-31B-it-GGUF:UD-Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">42</span></td><td class="n"><span class="pill pill-fail">35</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>333.12</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">19.0k</td>
+<td class="n" title="77 tasks with timing data">125s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.035</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.359</td>
+<td class="bar" title="42/77 challenges passed"><div class="bar-track"><i style="width:46.5%"></i></div><b>46.5%</b></td></tr>
+<tr data-s="[21, &quot;Qwen3.6-35B-A3B-UD-Q4_K_XL&quot;, 32, 45, 0, 287.55, 64489, 270, 0.013844353930149926, 0.06666870695399477, 40.16, &quot;qwen.svg&quot;, &quot;Qwen3.6-35B-A3B-MTP_UD-Q4_K_XL.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL" data-search="qwen3.6-35b-a3b-ud-q4_k_xl unsloth/qwen3.6-35b-a3b-mtp-gguf:ud-q4_k_xl qwen3.6-35b-a3b-ud-q4_k_xl declared"><td class="rank-cell"><span class="rank-badge">21</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.6-35B-A3B-MTP_UD-Q4_K_XL.html">Qwen3.6-35B-A3B-UD-Q4_K_XL</a><div class="m" title="unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL">unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">32</span></td><td class="n"><span class="pill pill-fail">45</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>287.55</strong> <span class="d">/ 716.00</span></td>
+<td class="n" title="77 tasks with context data">64.5k</td>
+<td class="n" title="77 tasks with timing data">270s</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.014</td>
+<td class="n" title="77 tasks; suite 6747c6076996">0.067</td>
+<td class="bar" title="32/77 challenges passed"><div class="bar-track"><i style="width:40.2%"></i></div><b>40.2%</b></td></tr>
+</tbody></table></div></div>
+    <div class="cards-wrap" id="cards"></div>
+    <div class="empty-state" id="emptyState">No runs match the current search or filter.</div>
+  </section>
+
+  <details class="notes">
+    <summary>Scoring &amp; efficiency notes <span>▾</span></summary>
+    <p>Click any column header to sort. Efficiency divides points by total agent wall time or recorded output tokens over the same tasks. Mixed rows combine attempts outside the original protocol. Legacy rows use the fixed historical 78-task weights and may combine settings. Runs tagged errors contain attempts that ended in infrastructure failures; their efficiency ratios are withheld. Context footprint is a separate estimate. Hover over a ratio cell for task and suite details.</p>
+  </details>
+</div>
+
+<script src="plotly-cartesian-4.3.0.min.js"></script>
+<script>
+const tb=document.querySelector('tbody'),ths=[...document.querySelectorAll('th')];
+const gd=document.getElementById('chart');
+const cardsEl=document.getElementById('cards');
+const emptyEl=document.getElementById('emptyState');
+const tableWrap=document.getElementById('tableWrap');
+const tableFade=document.getElementById('tableFade');
+const countEl=document.getElementById('resultCount');
+const searchInput=document.getElementById('searchInput');
+const mobileSort=document.getElementById('mobileSort');
+let last=5,dir=-1,cur=null;
+let chartMetric=5,chartTitle='Final score',chartFmt=1;
+let activeFilter='all',searchTerm='';
+const maxChallenges=77;
+
+function cssVar(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+
+// Theme toggle (persisted in localStorage, respects prefers-color-scheme on first visit)
+(function initTheme(){
+  const saved=localStorage.getItem('ad100-theme');
+  const pref=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  applyTheme(saved||pref,false);
+})();
+function applyTheme(theme,redraw=true){
+  document.documentElement.setAttribute('data-theme',theme);
+  const lbl=document.getElementById('themeLabel');
+  if(lbl)lbl.textContent=theme==='dark'?'Light':'Dark';
+  try{localStorage.setItem('ad100-theme',theme);}catch(e){}
+  if(redraw)draw();
+}
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const curTheme=document.documentElement.getAttribute('data-theme')||'dark';
+  applyTheme(curTheme==='dark'?'light':'dark',true);
+});
+
+// View toggle (auto-cards on narrow screens unless user explicitly chose)
+function setView(mode,persist=true){
+  document.body.classList.toggle('view-cards',mode==='cards');
+  document.body.classList.toggle('view-table',mode==='table');
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('active',b.dataset.view===mode));
+  if(persist)try{localStorage.setItem('ad100-view',mode);}catch(e){}
+  updateScrollHint();
+}
+(function initView(){
+  const saved=localStorage.getItem('ad100-view');
+  const def=window.innerWidth<=640?'cards':'table';
+  setView(saved||def,false);
+})();
+document.querySelectorAll('#viewSeg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view,true)));
+
+// Show the right-edge fade only while there are columns off-screen to the right.
+function updateScrollHint(){
+  const more=tableWrap.scrollLeft+tableWrap.clientWidth<tableWrap.scrollWidth-2;
+  tableFade.classList.toggle('has-more',more);
+}
+tableWrap.addEventListener('scroll',updateScrollHint,{passive:true});
+window.addEventListener('resize',updateScrollHint);
+
+function visibleRows(){
+  return [...tb.rows].filter(r=>!r.classList.contains('is-hidden'));
+}
+
+function fmtNum(v,dec){
+  if(v===-1||v===null||v===undefined||Number.isNaN(v))return '—';
+  return Number(v).toFixed(dec);
+}
+function fmtCompact(v){
+  if(v===-1||v===null||v===undefined)return '—';
+  if(v>=1e6)return (v/1e6).toFixed(1)+'M';
+  if(v>=1e4)return (v/1e3).toFixed(1)+'k';
+  return String(Math.round(v));
+}
+
+function renderCards(){
+  const rows=visibleRows();
+  cardsEl.innerHTML='';
+  rows.forEach((r,idx)=>{
+    const d=JSON.parse(r.dataset.s);
+    const maxP=r.dataset.max||'';
+    const sub=r.dataset.sub||'';
+    const rank=d[0];
+    const rankCls=rank<=3?' rank-'+rank:'';
+    const card=document.createElement('article');
+    card.className='run-card';
+    card.innerHTML=`
+      <div class="run-card-top">
+        <span class="rank-badge${rankCls}">${rank}</span>
+        <img class="run-logo" src="assets/${d[11]}" width="32" height="32" alt="">
+        <div class="run-card-title">
+          <a href="${d[12]}">${d[1].replace(/</g,'&lt;')}</a>
+          <div class="m">${sub.replace(/</g,'&lt;')}</div>
+        </div>
+        <div class="run-card-score">
+          <strong>${d[5].toFixed(2)}</strong>
+          <span>/ ${maxP}</span>
+        </div>
+      </div>
+      <div class="run-card-bar">
+        <div class="bar-track"><i style="width:${Math.min(100,Math.max(0,d[10]))}%"></i></div>
+        <b>${d[10].toFixed(1)}%</b>
+      </div>
+      <div class="run-card-grid">
+        <div class="metric-box"><div class="k">Pass / Fail / Err</div><div class="v">${d[2]} / ${d[3]} / ${d[4]}</div></div>
+        <div class="metric-box"><div class="k">Avg Context</div><div class="v">${fmtCompact(d[6])}</div></div>
+        <div class="metric-box"><div class="k">Avg Time</div><div class="v">${d[7]===-1?'—':fmtCompact(d[7])+'s'}</div></div>
+        <div class="metric-box"><div class="k">Pts / Wall s</div><div class="v">${fmtNum(d[8],3)}</div></div>
+        <div class="metric-box"><div class="k">Pts / 1k Tok</div><div class="v">${fmtNum(d[9],3)}</div></div>
+        <div class="metric-box"><div class="k">Challenges</div><div class="v">${r.dataset.challenges||'—'}</div></div>
+      </div>`;
+    cardsEl.appendChild(card);
+  });
+}
+
+// One 16px logo under each bar, between the axis line and the tick labels
+// (ticklabelstandoff reserves that band; the vendored cartesian build has
+// no tickpadding). Plot-area bottom is _size.t+_size.h. Re-run on every
+// plotly render -- initial, table-sort redraws, responsive resizes -- so
+// the icons track the bars; fixedrange keeps the axes static meanwhile.
+function placeIcons(){
+  const L=gd._fullLayout;
+  gd.querySelectorAll('.bar-icon').forEach(e=>e.remove());
+  if(!L||!L._size||!cur||!cur.length)return;
+  const step=L._size.w/cur.length;
+  cur.forEach((d,i)=>{
+    const el=document.createElement('div');
+    el.className='bar-icon';
+    el.style.left=(L._size.l+(i+.5)*step-8)+'px';
+    el.style.top=(L._size.t+L._size.h+3)+'px';
+    const img=document.createElement('img');
+    img.src='assets/'+d[11];img.width=16;img.height=16;img.alt='';
+    el.appendChild(img);
+    gd.appendChild(el);
+  });
+}
+// One <a> link per bar covering the bar and its rotated tick label band, so
+// clicking either the bar or the label opens that run's results page. The
+// label band is the x-axis bottom margin (expanded by automargin for the
+// rotated labels). d[12] is the run's results filename from data-s.
+function placeLinks(){
+  const L=gd._fullLayout;
+  gd.querySelectorAll('.bar-link').forEach(e=>e.remove());
+  if(!L||!L._size||!cur||!cur.length)return;
+  const step=L._size.w/cur.length;
+  const band=L._size.b||0;
+  cur.forEach((d,i)=>{
+    const a=document.createElement('a');
+    a.className='bar-link';a.href=d[12];a.title=d[1];
+    a.style.left=(L._size.l+(i+.5)*step-step/2)+'px';
+    a.style.width=step+'px';
+    a.style.top=(L._size.t)+'px';
+    a.style.height=(L._size.h+band)+'px';
+    gd.appendChild(a);
+  });
+}
+function draw(){
+  const rs=visibleRows().map(r=>JSON.parse(r.dataset.s));
+  cur=rs;
+  if(!rs.length){
+    Plotly.purge(gd);
+    gd.querySelectorAll('.bar-icon,.bar-link').forEach(e=>e.remove());
+    return;
+  }
+  const vals=rs.map(d=>d[chartMetric]<0?0:d[chartMetric]);
+  const lo=Math.min(0,...vals),hi=Math.max(...vals,0.001);
+  const bg=cssVar('--surface')||'#131b27';
+  const fg=cssVar('--text')||'#edf2f7';
+  const grid=cssVar('--border-subtle')||'#1b2535';
+  const barColor=chartMetric===5||chartMetric===10?cssVar('--green'):cssVar('--accent');
+  // gd.on only exists after the first render, so subscribe there (once);
+  // plotly_afterplot then covers sort redraws and responsive resizes.
+  Plotly.react('chart',[{type:'bar',x:rs.map((_,i)=>i),y:vals,
+    marker:{color:barColor,line:{width:0}},
+    text:rs.map(d=>d[chartMetric]<0?'—':d[chartMetric].toFixed(chartFmt)),
+    textposition:'outside',cliponaxis:false,
+    customdata:rs.map(d=>d[1]),
+    hovertemplate:'%{customdata}<br>score %{y:.2f}<extra></extra>'}],
+    {paper_bgcolor:bg,plot_bgcolor:bg,font:{color:fg,family:cssVar('--font-sans')},
+     margin:{t:28,l:56,r:14,b:10},
+     xaxis:{tickangle:-90,automargin:true,type:'linear',tickvals:rs.map((_,i)=>i),
+       ticktext:rs.map(d=>d[1]),range:[-0.5,rs.length-0.5],ticklabelstandoff:18,fixedrange:true},
+     yaxis:{title:chartTitle,gridcolor:grid,zerolinecolor:grid,range:[lo,hi+(hi-lo)*.12],fixedrange:true}},
+    {displayModeBar:false,responsive:true})
+    .then(()=>{
+      if(!gd._iconsSub){gd._iconsSub=true;gd.on('plotly_afterplot',()=>{placeIcons();placeLinks();});}
+      placeIcons();placeLinks();
+    });
+}
+
+function applyFilters(){
+  let shown=0,total=tb.rows.length;
+  [...tb.rows].forEach(r=>{
+    const matchText=!searchTerm||(r.dataset.search||'').includes(searchTerm);
+    const basis=r.dataset.basis||'standard';
+    const ch=Number(r.dataset.challenges||0);
+    let matchChip=true;
+    if(activeFilter==='full')matchChip=maxChallenges>0&&ch>=maxChallenges;
+    else if(activeFilter==='standard')matchChip=basis==='standard';
+    else if(activeFilter==='mixed')matchChip=basis==='mixed'||basis==='legacy';
+    const ok=matchText&&matchChip;
+    r.classList.toggle('is-hidden',!ok);
+    if(ok)shown++;
+  });
+  countEl.textContent=`${shown} / ${total}`;
+  updateScrollHint();
+  emptyEl.style.display=shown?'none':'block';
+  renderCards();
+  draw();
+}
+
+searchInput.addEventListener('input',e=>{
+  searchTerm=e.target.value.trim().toLowerCase();
+  applyFilters();
+});
+
+document.querySelectorAll('#filterChips .chip').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('#filterChips .chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter=btn.dataset.filter;
+  applyFilters();
+}));
+
+document.querySelectorAll('#metricSeg button').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('#metricSeg button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  chartMetric=Number(btn.dataset.metric);
+  chartTitle=btn.dataset.title;
+  chartFmt=Number(btn.dataset.fmt);
+  draw();
+}));
+
+const nat=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
+function sortByColumn(i,forceDir){
+  dir=(forceDir!==undefined)?forceDir:((last===i)?-dir:(i===1?1:-1));
+  last=i;
+  const rs=[...tb.rows].map(r=>({r,d:JSON.parse(r.dataset.s)}));
+  rs.sort((a,b)=>{const x=a.d[i],y=b.d[i];return (typeof x==='string'?nat.compare(x,y):x-y)*dir});
+  rs.forEach(o=>tb.appendChild(o.r));
+  ths.forEach((th,idx)=>{
+    th.classList.toggle('sort-active',idx===i);
+    const old=th.querySelector('.sort-ind');
+    if(old)old.remove();
+    if(idx===i){
+      const sp=document.createElement('span');
+      sp.className='sort-ind';
+      sp.textContent=dir>0?'▲':'▼';
+      th.appendChild(sp);
+    }
+  });
+  if(mobileSort&&[...mobileSort.options].some(o=>Number(o.value)===i))mobileSort.value=String(i);
+  renderCards();
+  draw();
+}
+ths.forEach((th,i)=>th.addEventListener('click',()=>sortByColumn(i)));
+mobileSort.addEventListener('change',e=>{
+  const idx=Number(e.target.value);
+  sortByColumn(idx,idx===1?1:-1);
+});
+
+applyFilters();
+</script></body></html>

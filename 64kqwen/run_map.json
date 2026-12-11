@@ -1,0 +1,107 @@
+{
+  "Bonsai-2.5-27B-PTQ1_0-xhigh": {
+    "file": "Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf.html",
+    "digest": "0c357765c09261742c2275344660f6c2822d49e0bb93f27059c38f76a211aa11",
+    "redacted": true
+  },
+  "DaisyRose-27B-Q4_K_XL": {
+    "file": "DaisyRose-27B_Q4_K_XL.html",
+    "digest": "e5d7d31ea086495b3f6aa59319cacc36ad5fb413a526f4b8c314d41ca93dfe6f",
+    "redacted": true
+  },
+  "DaisyRose-27B-Q4_K_XL-xhigh": {
+    "file": "DaisyRose-27B_Q4_K_XL-2.html",
+    "digest": "6ae4a5648f96126ba439cb11fe6efe67128b920721852c3987f8cbe3f8432ba4",
+    "redacted": true
+  },
+  "Groot-19B-A3B-261023-Q5_K_M": {
+    "file": "Groot-19B-A3B-261023-i1_Q5_K_M.html",
+    "digest": "64aed35efc176a24101b52ede3e56f5d7d6712c33d1091e76205d173d592af11",
+    "redacted": true
+  },
+  "Inkling-2-Mini": {
+    "file": "Inkling-2-Mini_Q8_0.html",
+    "digest": "659b3e52b7c507a44914133c7965fff971efa1fa87f88c37360486e67a3e0479",
+    "redacted": true
+  },
+  "Inkling-2-Mini-Q8_0-high": {
+    "file": "Inkling-2-Mini_Q8_0-2.html",
+    "digest": "2d057685a1f1fcba9fab2854e96805efc9abf29be3dbd6bef667d2ca9969ee3c",
+    "redacted": true
+  },
+  "Muse-Glimmer-30B-UD-Q4_K_XL": {
+    "file": "Muse-Glimmer-30B_UD-Q4_K_XL.html",
+    "digest": "b08b8984ec89803c6f5c986ec5f6ad78b19771ce16276dd98fbda385b6c54e1e",
+    "redacted": true
+  },
+  "Nemotron-3.5-Bolt-74B-A9B-24GB-high": {
+    "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.html",
+    "digest": "8e4d1b541b08792f06620a39fb347681f44fa3880d5adcb8f7dc371b52cca1b1",
+    "redacted": true
+  },
+  "Nemotron-3.5-Bolt-74B-A9B-24GB-medium": {
+    "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-2.html",
+    "digest": "f8c69ea466247d7cb701f75992fb0ff66513002185739a094b6d5699983b9bc6",
+    "redacted": true
+  },
+  "Ornith-1.5-35B-A3B-Q4_K_M": {
+    "file": "Ornith-1.5-35B-A3B_Q4_K_M.html",
+    "digest": "9c0c6d6799d5e4db576923a46bbc2f4b04310935de3f0eae78ac7580dff13195",
+    "redacted": true
+  },
+  "Qwen3.6-35B-A3B-UD-Q4_K_XL": {
+    "file": "Qwen3.6-35B-A3B-MTP_UD-Q4_K_XL.html",
+    "digest": "d062b7f0ea92f858345f70d52ebc43fd56c0fca3897c6197377b63dcf4c850e5",
+    "redacted": true
+  },
+  "Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL": {
+    "file": "Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf.html",
+    "digest": "307348ff418ac0edf4bd6deea6e4fe0db7a62c0c8486f479c23d2ac6ceeea41a",
+    "redacted": true
+  },
+  "Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-xhigh": {
+    "file": "Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf-2.html",
+    "digest": "21c6bd3704773ab5ddd3c336d45e3aa01d36359f26d8b93dd97b360df51ebfc5",
+    "redacted": true
+  },
+  "Qwen3.8-Flash-Next-UD-IQ4_XS": {
+    "file": "Qwen3.8-Flash-Next_UD-IQ4_XS.html",
+    "digest": "f2e89018c38f89ea27ac7d08f05f916e72cf9305cc5989f9009c3acc2d8d5d51",
+    "redacted": true
+  },
+  "Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh": {
+    "file": "Qwen3.8-Flash-Next_UD-IQ4_XS-2.html",
+    "digest": "35b47044b150306526285919791a4c7c04373eca3a778ebaefb9e49a1cea48ca",
+    "redacted": true
+  },
+  "Qwen4-35B-A3B-UD-Q4_K_XL-high": {
+    "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf.html",
+    "digest": "a61f2942ecf3f2f994e945fa71e27d8c41b0e9597c67a9af739532069c319455",
+    "redacted": true
+  },
+  "Qwen4-35B-A3B-UD-Q4_K_XL-high-64k": {
+    "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-3.html",
+    "digest": "1567c5ca0f91bc768ed30e2e1cefebed7ad8ac3b7b5433146f93d479475c64ba",
+    "redacted": true
+  },
+  "Qwen4-35B-A3B-UD-Q4_K_XL-xhigh": {
+    "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-2.html",
+    "digest": "99740e77e8c55b92c39f93dda63f98226ced12d5586fbdf3a19d2906ef9638d7",
+    "redacted": true
+  },
+  "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-xhigh": {
+    "file": "Swift-1.5-Qwen3.8-27B-GSQ-RCO_IQ3_S.html",
+    "digest": "0794f8424325ca3a0127e07889f23d4d78433ed3b089b0bbe25575b9783508c4",
+    "redacted": true
+  },
+  "Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-xhigh": {
+    "file": "Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO_IQ3_S.html",
+    "digest": "afb6edf2f158577d572cb5b55507c95b0f266c8eaefb3325147cb1b56b1427d6",
+    "redacted": true
+  },
+  "gemma-4-31B-it-UD-Q4_K_XL": {
+    "file": "gemma-4-31B-it_UD-Q4_K_XL.html",
+    "digest": "f611866e230119c5629d2b2083ed24191e880a24b8d6f2bad62f2836c64d9fe9",
+    "redacted": true
+  }
+}
