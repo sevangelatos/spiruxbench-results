@@ -361,7 +361,7 @@ body.view-table .cards-wrap{display:none}
   <header class="topbar">
     <div class="brand">
       <h1>AD-100 Run Scores <span class="badge-suite">Leaderboard</span></h1>
-      <p class="subtitle">Final score = challenge weight × partial score, summed over 77-77 challenges, with maxima from 675.00 to 716.00, varying by run.</p>
+      <p class="subtitle">Final score = challenge weight × partial score, summed over 77 challenges (max 709.00).</p>
     </div>
     <div class="top-actions">
       <a class="btn btn-primary" href="trajectories.html">
@@ -382,12 +382,12 @@ body.view-table .cards-wrap{display:none}
   <section class="kpis" aria-label="Summary highlights">
     <div class="kpi">
       <div class="kpi-label">Top Run</div>
-      <div class="kpi-val accent">578.07 <span class="d">(80.7%)</span></div>
+      <div class="kpi-val accent">569.28 <span class="d">(80.3%)</span></div>
       <div class="kpi-sub"><a href="Qwen3.8-Flash-Next_UD-IQ4_XS-2.html">Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh</a></div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Listed Runs</div>
-      <div class="kpi-val">20</div>
+      <div class="kpi-val">22</div>
       <div class="kpi-sub">Up to 77 challenges per run</div>
     </div>
     <div class="kpi">
@@ -397,7 +397,7 @@ body.view-table .cards-wrap{display:none}
     </div>
     <div class="kpi">
       <div class="kpi-label">Best Token Efficiency</div>
-      <div class="kpi-val">0.359 <span class="d">pts/1k</span></div>
+      <div class="kpi-val">0.364 <span class="d">pts/1k</span></div>
       <div class="kpi-sub">gemma-4-31B-it-UD-Q4_K_XL</div>
     </div>
   </section>
@@ -448,192 +448,210 @@ body.view-table .cards-wrap{display:none}
           <button type="button" data-view="table" class="active" title="Table view">Table</button>
           <button type="button" data-view="cards" title="Card view">Cards</button>
         </div>
-        <span class="result-count" id="resultCount">20 / 20</span>
+        <span class="result-count" id="resultCount">22 / 22</span>
       </div>
     </div>
 
     <div class="table-fade" id="tableFade"><div class="table-wrap" id="tableWrap"><table id="t"><thead><tr><th>#</th><th class="run-col">Run</th><th class="n"><span class="th-long">Passed</span><span class="th-short">Pass</span></th><th class="n"><span class="th-long">Failed</span><span class="th-short">Fail</span></th><th class="n"><span class="th-long">Error</span><span class="th-short">Err</span></th><th class="n sort-active">Final score<span class="sort-ind">▼</span></th><th class="n"><span class="th-long">Avg context footprint/task</span><span class="th-short">Avg ctx</span></th><th class="n"><span class="th-long">Avg agent wall time/task</span><span class="th-short">Avg time</span></th><th class="n"><span class="th-long">Points / agent wall s</span><span class="th-short">Pts / s</span></th><th class="n"><span class="th-long">Points / 1k recorded output tokens</span><span class="th-short">Pts / 1k tok</span></th><th>% of max</th></tr></thead>
 <tbody>
-<tr data-s="[1, &quot;Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh&quot;, 62, 15, 0, 578.07, 63579, 564, 0.013305904016572681, 0.1708356384286579, 80.74, &quot;qwen.svg&quot;, &quot;Qwen3.8-Flash-Next_UD-IQ4_XS-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS" data-search="qwen3.8-flash-next-ud-iq4_xs-xhigh unsloth/qwen3.8-flash-next-gguf:ud-iq4_xs qwen3.8-flash-next-ud-iq4_xs-xhigh declared"><td class="rank-cell"><span class="rank-badge rank-1">1</span></td>
+<tr data-s="[1, &quot;Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh&quot;, 66, 11, 0, 569.28, 63579, 564, 0.0137144665669237, 0.17608120791723408, 80.29, &quot;qwen.svg&quot;, &quot;Qwen3.8-Flash-Next_UD-IQ4_XS-2.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS" data-search="qwen3.8-flash-next-ud-iq4_xs-xhigh unsloth/qwen3.8-flash-next-gguf:ud-iq4_xs qwen3.8-flash-next-ud-iq4_xs-xhigh mixed"><td class="rank-cell"><span class="rank-badge rank-1">1</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.8-Flash-Next_UD-IQ4_XS-2.html">Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh</a><div class="m" title="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS">unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS</div></div></div></td>
-<td class="n"><span class="pill pill-pass">62</span></td><td class="n"><span class="pill pill-fail">15</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>578.07</strong> <span class="d">/ 716.00</span></td>
+<td class="n"><span class="pill pill-pass">66</span></td><td class="n"><span class="pill pill-fail">11</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>569.28</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">63.6k</td>
 <td class="n" title="77 tasks with timing data">564s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.013</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.171</td>
-<td class="bar" title="62/77 challenges passed"><div class="bar-track"><i style="width:80.7%"></i></div><b>80.7%</b></td></tr>
-<tr data-s="[2, &quot;Qwen3.8-Flash-Next-UD-IQ4_XS-medium&quot;, 59, 18, 0, 524.83, 50217, 443, 0.01538300329452593, 0.1999529858553717, 73.3, &quot;qwen.svg&quot;, &quot;Qwen3.8-Flash-Next_UD-IQ4_XS.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS" data-search="qwen3.8-flash-next-ud-iq4_xs-medium unsloth/qwen3.8-flash-next-gguf:ud-iq4_xs qwen3.8-flash-next-ud-iq4_xs declared"><td class="rank-cell"><span class="rank-badge rank-2">2</span></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.014 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.176 <small>mixed</small></td>
+<td class="bar" title="66/77 challenges passed"><div class="bar-track"><i style="width:80.3%"></i></div><b>80.3%</b></td></tr>
+<tr data-s="[2, &quot;NemoChonk-Nano-95B-A7B-Preview-max&quot;, 63, 14, 0, 569.2, 72587, 298, 0.02372252448313384, 0.16501023167887635, 80.28, &quot;mistral.svg&quot;, &quot;NemoChonk-Nano-95B-A7B-Preview.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="mistralai/NemoChonk-Nano-95B-A7B-Preview" data-search="nemochonk-nano-95b-a7b-preview-max mistralai/nemochonk-nano-95b-a7b-preview nemochonk-nano-95b-a7b-preview-max mixed"><td class="rank-cell"><span class="rank-badge rank-2">2</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/mistral.svg" width="32" height="32" alt=""><div class="run-meta"><a href="NemoChonk-Nano-95B-A7B-Preview.html">NemoChonk-Nano-95B-A7B-Preview-max</a><div class="m" title="mistralai/NemoChonk-Nano-95B-A7B-Preview">mistralai/NemoChonk-Nano-95B-A7B-Preview</div></div></div></td>
+<td class="n"><span class="pill pill-pass">63</span></td><td class="n"><span class="pill pill-fail">14</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>569.20</strong> <span class="d">/ 709.00</span></td>
+<td class="n" title="77 tasks with context data">72.6k</td>
+<td class="n" title="77 tasks with timing data">298s</td>
+<td class="n" title="77 tasks; suite e36b43da4ea8; mixed protocol: selective regrade">0.024 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite e36b43da4ea8; mixed protocol: selective regrade">0.165 <small>mixed</small></td>
+<td class="bar" title="63/77 challenges passed"><div class="bar-track"><i style="width:80.3%"></i></div><b>80.3%</b></td></tr>
+<tr data-s="[3, &quot;Qwen3.8-Flash-Next-UD-IQ4_XS-medium&quot;, 60, 17, 0, 538.25, 50217, 443, 0.01562628234438934, 0.20311520141789174, 75.92, &quot;qwen.svg&quot;, &quot;Qwen3.8-Flash-Next_UD-IQ4_XS.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS" data-search="qwen3.8-flash-next-ud-iq4_xs-medium unsloth/qwen3.8-flash-next-gguf:ud-iq4_xs qwen3.8-flash-next-ud-iq4_xs mixed"><td class="rank-cell"><span class="rank-badge rank-3">3</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.8-Flash-Next_UD-IQ4_XS.html">Qwen3.8-Flash-Next-UD-IQ4_XS-medium</a><div class="m" title="unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS">unsloth/Qwen3.8-Flash-Next-GGUF:UD-IQ4_XS</div></div></div></td>
-<td class="n"><span class="pill pill-pass">59</span></td><td class="n"><span class="pill pill-fail">18</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>524.83</strong> <span class="d">/ 716.00</span></td>
+<td class="n"><span class="pill pill-pass">60</span></td><td class="n"><span class="pill pill-fail">17</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>538.25</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">50.2k</td>
 <td class="n" title="77 tasks with timing data">443s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.015</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.200</td>
-<td class="bar" title="59/77 challenges passed"><div class="bar-track"><i style="width:73.3%"></i></div><b>73.3%</b></td></tr>
-<tr data-s="[3, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-xhigh&quot;, 53, 24, 0, 492.43, 66687, 486, 0.013163663290374493, 0.11267919865450843, 68.77, &quot;qwen.svg&quot;, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="Qwen4-35B-A3B-UD-Q4_K_XL" data-search="qwen4-35b-a3b-ud-q4_k_xl-xhigh qwen4-35b-a3b-ud-q4_k_xl qwen4-35b-a3b-ud-q4_k_xl-xhigh declared"><td class="rank-cell"><span class="rank-badge rank-3">3</span></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.016 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.203 <small>mixed</small></td>
+<td class="bar" title="60/77 challenges passed"><div class="bar-track"><i style="width:75.9%"></i></div><b>75.9%</b></td></tr>
+<tr data-s="[4, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-xhigh&quot;, 55, 22, 0, 479.05, 66687, 486, 0.013709002643826572, 0.11734723064425708, 67.57, &quot;qwen.svg&quot;, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-2.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="Qwen4-35B-A3B-UD-Q4_K_XL" data-search="qwen4-35b-a3b-ud-q4_k_xl-xhigh qwen4-35b-a3b-ud-q4_k_xl qwen4-35b-a3b-ud-q4_k_xl-xhigh mixed"><td class="rank-cell"><span class="rank-badge">4</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-2.html">Qwen4-35B-A3B-UD-Q4_K_XL-xhigh</a><div class="m" title="Qwen4-35B-A3B-UD-Q4_K_XL">Qwen4-35B-A3B-UD-Q4_K_XL</div></div></div></td>
-<td class="n"><span class="pill pill-pass">53</span></td><td class="n"><span class="pill pill-fail">24</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>492.43</strong> <span class="d">/ 716.00</span></td>
+<td class="n"><span class="pill pill-pass">55</span></td><td class="n"><span class="pill pill-fail">22</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>479.05</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">66.7k</td>
 <td class="n" title="77 tasks with timing data">486s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.013</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.113</td>
-<td class="bar" title="53/77 challenges passed"><div class="bar-track"><i style="width:68.8%"></i></div><b>68.8%</b></td></tr>
-<tr data-s="[4, &quot;Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-xhigh&quot;, 57, 20, 0, 485.95, 50369, 552, 0.011429599593572426, 0.17988427734790718, 67.87, &quot;ukisai.svg&quot;, &quot;Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO_IQ3_S.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S" data-search="swift-1.5-qwen3.8-flash-next-gsq-rco-iq3_s-xhigh ukisai/swift-1.5-qwen3.8-flash-next-gsq-rco-gguf:iq3_s swift-1.5-qwen3.8-flash-next-gsq-rco-iq3_s-xhigh declared"><td class="rank-cell"><span class="rank-badge">4</span></td>
-<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/ukisai.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO_IQ3_S.html">Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-xhigh</a><div class="m" title="ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S">ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S</div></div></div></td>
-<td class="n"><span class="pill pill-pass">57</span></td><td class="n"><span class="pill pill-fail">20</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>485.95</strong> <span class="d">/ 716.00</span></td>
-<td class="n" title="77 tasks with context data">50.4k</td>
-<td class="n" title="77 tasks with timing data">552s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.011</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.180</td>
-<td class="bar" title="57/77 challenges passed"><div class="bar-track"><i style="width:67.9%"></i></div><b>67.9%</b></td></tr>
-<tr data-s="[5, &quot;Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-xhigh&quot;, 56, 21, 0, 477.12, 72497, 548, 0.011316040376058973, 0.11165896257853863, 66.64, &quot;qwen.svg&quot;, &quot;Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="Qwen3.8-27B-unsloth-UD3-Q4_K_XL" data-search="qwen3.8-27b-unsloth-ud3.0-q4_k_xl-xhigh qwen3.8-27b-unsloth-ud3-q4_k_xl qwen3.8-27b-unsloth-ud3.0-q4_k_xl-xhigh declared"><td class="rank-cell"><span class="rank-badge">5</span></td>
-<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf-2.html">Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-xhigh</a><div class="m" title="Qwen3.8-27B-unsloth-UD3-Q4_K_XL">Qwen3.8-27B-unsloth-UD3-Q4_K_XL</div></div></div></td>
-<td class="n"><span class="pill pill-pass">56</span></td><td class="n"><span class="pill pill-fail">21</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>477.12</strong> <span class="d">/ 716.00</span></td>
-<td class="n" title="77 tasks with context data">72.5k</td>
-<td class="n" title="77 tasks with timing data">548s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.011</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.112</td>
-<td class="bar" title="56/77 challenges passed"><div class="bar-track"><i style="width:66.6%"></i></div><b>66.6%</b></td></tr>
-<tr data-s="[6, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-high&quot;, 51, 26, 0, 467.65, 40958, 267, 0.022777417893655054, 0.2023126763719646, 65.31, &quot;qwen.svg&quot;, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="Qwen4-35B-A3B-UD-Q4_K_XL" data-search="qwen4-35b-a3b-ud-q4_k_xl-high qwen4-35b-a3b-ud-q4_k_xl qwen4-35b-a3b-ud-q4_k_xl-high declared"><td class="rank-cell"><span class="rank-badge">6</span></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.014 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.117 <small>mixed</small></td>
+<td class="bar" title="55/77 challenges passed"><div class="bar-track"><i style="width:67.6%"></i></div><b>67.6%</b></td></tr>
+<tr data-s="[5, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-high&quot;, 53, 24, 0, 467.45, 40958, 267, 0.02315001972597936, 0.20562218556526202, 65.93, &quot;qwen.svg&quot;, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="Qwen4-35B-A3B-UD-Q4_K_XL" data-search="qwen4-35b-a3b-ud-q4_k_xl-high qwen4-35b-a3b-ud-q4_k_xl qwen4-35b-a3b-ud-q4_k_xl-high mixed"><td class="rank-cell"><span class="rank-badge">5</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf.html">Qwen4-35B-A3B-UD-Q4_K_XL-high</a><div class="m" title="Qwen4-35B-A3B-UD-Q4_K_XL">Qwen4-35B-A3B-UD-Q4_K_XL</div></div></div></td>
-<td class="n"><span class="pill pill-pass">51</span></td><td class="n"><span class="pill pill-fail">26</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>467.65</strong> <span class="d">/ 716.00</span></td>
+<td class="n"><span class="pill pill-pass">53</span></td><td class="n"><span class="pill pill-fail">24</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>467.45</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">41.0k</td>
 <td class="n" title="77 tasks with timing data">267s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.023</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.202</td>
-<td class="bar" title="51/77 challenges passed"><div class="bar-track"><i style="width:65.3%"></i></div><b>65.3%</b></td></tr>
-<tr data-s="[7, &quot;DaisyRose-27B-Q4_K_XL-medium&quot;, 53, 24, 0, 459.42, 56096, 456, 0.013072011654341782, 0.13493394940222872, 64.17, &quot;daisyrose.svg&quot;, &quot;DaisyRose-27B_Q4_K_XL.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL" data-search="daisyrose-27b-q4_k_xl-medium radixark/daisyrose-27b-gguf:q4_k_xl daisyrose-27b-q4_k_xl declared"><td class="rank-cell"><span class="rank-badge">7</span></td>
-<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/daisyrose.svg" width="32" height="32" alt=""><div class="run-meta"><a href="DaisyRose-27B_Q4_K_XL.html">DaisyRose-27B-Q4_K_XL-medium</a><div class="m" title="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL">RadixArk/DaisyRose-27B-GGUF:Q4_K_XL</div></div></div></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.023 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.206 <small>mixed</small></td>
+<td class="bar" title="53/77 challenges passed"><div class="bar-track"><i style="width:65.9%"></i></div><b>65.9%</b></td></tr>
+<tr data-s="[6, &quot;Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-xhigh&quot;, 57, 20, 0, 462.25, 50369, 552, 0.011493103902457384, 0.18088373726937926, 65.2, &quot;ukisai.svg&quot;, &quot;Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO_IQ3_S.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S" data-search="swift-1.5-qwen3.8-flash-next-gsq-rco-iq3_s-xhigh ukisai/swift-1.5-qwen3.8-flash-next-gsq-rco-gguf:iq3_s swift-1.5-qwen3.8-flash-next-gsq-rco-iq3_s-xhigh mixed"><td class="rank-cell"><span class="rank-badge">6</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/ukisai.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO_IQ3_S.html">Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-xhigh</a><div class="m" title="ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S">ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S</div></div></div></td>
+<td class="n"><span class="pill pill-pass">57</span></td><td class="n"><span class="pill pill-fail">20</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>462.25</strong> <span class="d">/ 709.00</span></td>
+<td class="n" title="77 tasks with context data">50.4k</td>
+<td class="n" title="77 tasks with timing data">552s</td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.011 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.181 <small>mixed</small></td>
+<td class="bar" title="57/77 challenges passed"><div class="bar-track"><i style="width:65.2%"></i></div><b>65.2%</b></td></tr>
+<tr data-s="[7, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-high-64k&quot;, 53, 24, 0, 460.72, 69643, 276, 0.023252726076330135, 0.20312752125915454, 64.98, &quot;qwen.svg&quot;, &quot;Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-3.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="/mnt/scratch/hugginface/huggingface/Qwen4-35B-A3B-UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf" data-search="qwen4-35b-a3b-ud-q4_k_xl-high-64k /mnt/scratch/hugginface/huggingface/qwen4-35b-a3b-ud-q4_k_xl/qwen4-35b-a3b-ud-q4_k_xl-00001-of-00002.gguf qwen4-35b-a3b-ud-q4_k_xl-high-64k mixed"><td class="rank-cell"><span class="rank-badge">7</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-3.html">Qwen4-35B-A3B-UD-Q4_K_XL-high-64k</a><div class="m" title="/mnt/scratch/hugginface/huggingface/Qwen4-35B-A3B-UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf">/mnt/scratch/hugginface/huggingface/Qwen4-35B-A3B-UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf</div></div></div></td>
 <td class="n"><span class="pill pill-pass">53</span></td><td class="n"><span class="pill pill-fail">24</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>459.42</strong> <span class="d">/ 716.00</span></td>
+<td class="n score-cell"><strong>460.72</strong> <span class="d">/ 709.00</span></td>
+<td class="n" title="77 tasks with context data">69.6k</td>
+<td class="n" title="77 tasks with timing data">276s</td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.023 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.203 <small>mixed</small></td>
+<td class="bar" title="53/77 challenges passed"><div class="bar-track"><i style="width:65.0%"></i></div><b>65.0%</b></td></tr>
+<tr data-s="[8, &quot;DaisyRose-27B-Q4_K_XL-medium&quot;, 54, 23, 0, 447.48, 56096, 456, 0.013456126923065978, 0.13889892370038423, 63.11, &quot;daisyrose.svg&quot;, &quot;DaisyRose-27B_Q4_K_XL.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL" data-search="daisyrose-27b-q4_k_xl-medium radixark/daisyrose-27b-gguf:q4_k_xl daisyrose-27b-q4_k_xl mixed"><td class="rank-cell"><span class="rank-badge">8</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/daisyrose.svg" width="32" height="32" alt=""><div class="run-meta"><a href="DaisyRose-27B_Q4_K_XL.html">DaisyRose-27B-Q4_K_XL-medium</a><div class="m" title="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL">RadixArk/DaisyRose-27B-GGUF:Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">54</span></td><td class="n"><span class="pill pill-fail">23</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>447.48</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">56.1k</td>
 <td class="n" title="77 tasks with timing data">456s</td>
-<td class="n" title="77 tasks; suite 31f62d652d33">0.013</td>
-<td class="n" title="77 tasks; suite 31f62d652d33">0.135</td>
-<td class="bar" title="53/77 challenges passed"><div class="bar-track"><i style="width:64.2%"></i></div><b>64.2%</b></td></tr>
-<tr data-s="[8, &quot;Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-medium&quot;, 57, 20, 0, 457.2, 63264, 410, 0.014490411037053235, 0.14833396815426733, 63.85, &quot;qwen.svg&quot;, &quot;Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="Qwen3.8-27B-unsloth-UD3-Q4_K_XL" data-search="qwen3.8-27b-unsloth-ud3.0-q4_k_xl-medium qwen3.8-27b-unsloth-ud3-q4_k_xl qwen3.8-27b-unsloth-ud3.0-q4_k_xl declared"><td class="rank-cell"><span class="rank-badge">8</span></td>
+<td class="n" title="77 tasks; suite 31f62d652d33; mixed protocol: selective regrade">0.013 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 31f62d652d33; mixed protocol: selective regrade">0.139 <small>mixed</small></td>
+<td class="bar" title="54/77 challenges passed"><div class="bar-track"><i style="width:63.1%"></i></div><b>63.1%</b></td></tr>
+<tr data-s="[9, &quot;Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-xhigh&quot;, 56, 21, 0, 442.73, 72497, 548, 0.011472573499416562, 0.11320352459691611, 62.44, &quot;qwen.svg&quot;, &quot;Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf-2.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="Qwen3.8-27B-unsloth-UD3-Q4_K_XL" data-search="qwen3.8-27b-unsloth-ud3.0-q4_k_xl-xhigh qwen3.8-27b-unsloth-ud3-q4_k_xl qwen3.8-27b-unsloth-ud3.0-q4_k_xl-xhigh mixed"><td class="rank-cell"><span class="rank-badge">9</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf-2.html">Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-xhigh</a><div class="m" title="Qwen3.8-27B-unsloth-UD3-Q4_K_XL">Qwen3.8-27B-unsloth-UD3-Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">56</span></td><td class="n"><span class="pill pill-fail">21</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>442.73</strong> <span class="d">/ 709.00</span></td>
+<td class="n" title="77 tasks with context data">72.5k</td>
+<td class="n" title="77 tasks with timing data">548s</td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.011 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.113 <small>mixed</small></td>
+<td class="bar" title="56/77 challenges passed"><div class="bar-track"><i style="width:62.4%"></i></div><b>62.4%</b></td></tr>
+<tr data-s="[10, &quot;Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-medium&quot;, 56, 21, 0, 439.93, 63264, 410, 0.014652049480379944, 0.14998861215598816, 62.05, &quot;qwen.svg&quot;, &quot;Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="Qwen3.8-27B-unsloth-UD3-Q4_K_XL" data-search="qwen3.8-27b-unsloth-ud3.0-q4_k_xl-medium qwen3.8-27b-unsloth-ud3-q4_k_xl qwen3.8-27b-unsloth-ud3.0-q4_k_xl mixed"><td class="rank-cell"><span class="rank-badge">10</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf.html">Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-medium</a><div class="m" title="Qwen3.8-27B-unsloth-UD3-Q4_K_XL">Qwen3.8-27B-unsloth-UD3-Q4_K_XL</div></div></div></td>
-<td class="n"><span class="pill pill-pass">57</span></td><td class="n"><span class="pill pill-fail">20</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>457.20</strong> <span class="d">/ 716.00</span></td>
+<td class="n"><span class="pill pill-pass">56</span></td><td class="n"><span class="pill pill-fail">21</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>439.93</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">63.3k</td>
 <td class="n" title="77 tasks with timing data">410s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.014</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.148</td>
-<td class="bar" title="57/77 challenges passed"><div class="bar-track"><i style="width:63.8%"></i></div><b>63.8%</b></td></tr>
-<tr data-s="[9, &quot;Inkling-2-Mini-medium&quot;, 48, 29, 0, 452.17, 44378, 381, 0.015409926013270585, 0.14205861922823534, 63.15, &quot;thinking-machines-inkling.svg&quot;, &quot;Inkling-2-Mini_Q8_0.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="ggml-org/Inkling-2-Mini-GGUF:Q8_0" data-search="inkling-2-mini-medium ggml-org/inkling-2-mini-gguf:q8_0 inkling-2-mini declared"><td class="rank-cell"><span class="rank-badge">9</span></td>
-<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/thinking-machines-inkling.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Inkling-2-Mini_Q8_0.html">Inkling-2-Mini-medium</a><div class="m" title="ggml-org/Inkling-2-Mini-GGUF:Q8_0">ggml-org/Inkling-2-Mini-GGUF:Q8_0</div></div></div></td>
-<td class="n"><span class="pill pill-pass">48</span></td><td class="n"><span class="pill pill-fail">29</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>452.17</strong> <span class="d">/ 716.00</span></td>
-<td class="n" title="77 tasks with context data">44.4k</td>
-<td class="n" title="77 tasks with timing data">381s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.015</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.142</td>
-<td class="bar" title="48/77 challenges passed"><div class="bar-track"><i style="width:63.1%"></i></div><b>63.1%</b></td></tr>
-<tr data-s="[10, &quot;Muse-Glimmer-30B-UD-Q4_K_XL-high&quot;, 47, 30, 0, 434.8, 36150, 185, 0.03054014188382384, 0.21577414184122637, 60.73, &quot;meta.svg&quot;, &quot;Muse-Glimmer-30B_UD-Q4_K_XL.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL" data-search="muse-glimmer-30b-ud-q4_k_xl-high unsloth/muse-glimmer-30b-gguf:ud-q4_k_xl muse-glimmer-30b-ud-q4_k_xl declared"><td class="rank-cell"><span class="rank-badge">10</span></td>
-<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/meta.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Muse-Glimmer-30B_UD-Q4_K_XL.html">Muse-Glimmer-30B-UD-Q4_K_XL-high</a><div class="m" title="unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL">unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL</div></div></div></td>
-<td class="n"><span class="pill pill-pass">47</span></td><td class="n"><span class="pill pill-fail">30</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>434.80</strong> <span class="d">/ 716.00</span></td>
-<td class="n" title="77 tasks with context data">36.1k</td>
-<td class="n" title="77 tasks with timing data">185s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.031</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.216</td>
-<td class="bar" title="47/77 challenges passed"><div class="bar-track"><i style="width:60.7%"></i></div><b>60.7%</b></td></tr>
-<tr data-s="[11, &quot;Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-xhigh&quot;, 52, 25, 0, 425.9, 67292, 498, 0.011097503778206261, 0.11539634947617806, 59.48, &quot;ukisai.svg&quot;, &quot;Swift-1.5-Qwen3.8-27B-GSQ-RCO_IQ3_S.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S" data-search="swift-1.5-qwen3.8-27b-gsq-rco-iq3_s-xhigh ukisai/swift-1.5-qwen3.8-27b-gsq-rco-gguf:iq3_s swift-1.5-qwen3.8-27b-gsq-rco-iq3_s-xhigh declared"><td class="rank-cell"><span class="rank-badge">11</span></td>
-<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/ukisai.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Swift-1.5-Qwen3.8-27B-GSQ-RCO_IQ3_S.html">Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-xhigh</a><div class="m" title="ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S">ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S</div></div></div></td>
-<td class="n"><span class="pill pill-pass">52</span></td><td class="n"><span class="pill pill-fail">25</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>425.90</strong> <span class="d">/ 716.00</span></td>
-<td class="n" title="77 tasks with context data">67.3k</td>
-<td class="n" title="77 tasks with timing data">498s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.011</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.115</td>
-<td class="bar" title="52/77 challenges passed"><div class="bar-track"><i style="width:59.5%"></i></div><b>59.5%</b></td></tr>
-<tr data-s="[12, &quot;DaisyRose-27B-Q4_K_XL-xhigh&quot;, 54, 23, 0, 419.88, 78860, 518, 0.010528301981414521, 0.09648058140881526, 58.64, &quot;daisyrose.svg&quot;, &quot;DaisyRose-27B_Q4_K_XL-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL" data-search="daisyrose-27b-q4_k_xl-xhigh radixark/daisyrose-27b-gguf:q4_k_xl daisyrose-27b-q4_k_xl-xhigh declared"><td class="rank-cell"><span class="rank-badge">12</span></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.015 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.150 <small>mixed</small></td>
+<td class="bar" title="56/77 challenges passed"><div class="bar-track"><i style="width:62.1%"></i></div><b>62.1%</b></td></tr>
+<tr data-s="[11, &quot;DaisyRose-27B-Q4_K_XL-xhigh&quot;, 55, 22, 0, 438.43, 78860, 518, 0.010720124571846961, 0.09823842945353674, 61.84, &quot;daisyrose.svg&quot;, &quot;DaisyRose-27B_Q4_K_XL-2.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL" data-search="daisyrose-27b-q4_k_xl-xhigh radixark/daisyrose-27b-gguf:q4_k_xl daisyrose-27b-q4_k_xl-xhigh mixed"><td class="rank-cell"><span class="rank-badge">11</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/daisyrose.svg" width="32" height="32" alt=""><div class="run-meta"><a href="DaisyRose-27B_Q4_K_XL-2.html">DaisyRose-27B-Q4_K_XL-xhigh</a><div class="m" title="RadixArk/DaisyRose-27B-GGUF:Q4_K_XL">RadixArk/DaisyRose-27B-GGUF:Q4_K_XL</div></div></div></td>
-<td class="n"><span class="pill pill-pass">54</span></td><td class="n"><span class="pill pill-fail">23</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>419.88</strong> <span class="d">/ 716.00</span></td>
+<td class="n"><span class="pill pill-pass">55</span></td><td class="n"><span class="pill pill-fail">22</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>438.43</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">78.9k</td>
 <td class="n" title="77 tasks with timing data">518s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.011</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.096</td>
-<td class="bar" title="54/77 challenges passed"><div class="bar-track"><i style="width:58.6%"></i></div><b>58.6%</b></td></tr>
-<tr data-s="[13, &quot;Inkling-2-Mini-Q8_0-high&quot;, 53, 24, 0, 415.85, 56267, 471, 0.011460121752598064, 0.11103987635949417, 58.08, &quot;thinking-machines-inkling.svg&quot;, &quot;Inkling-2-Mini_Q8_0-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="ggml-org/Inkling-2-Mini-GGUF:Q8_0" data-search="inkling-2-mini-q8_0-high ggml-org/inkling-2-mini-gguf:q8_0 inkling-2-mini-q8_0-high declared"><td class="rank-cell"><span class="rank-badge">13</span></td>
-<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/thinking-machines-inkling.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Inkling-2-Mini_Q8_0-2.html">Inkling-2-Mini-Q8_0-high</a><div class="m" title="ggml-org/Inkling-2-Mini-GGUF:Q8_0">ggml-org/Inkling-2-Mini-GGUF:Q8_0</div></div></div></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.011 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.098 <small>mixed</small></td>
+<td class="bar" title="55/77 challenges passed"><div class="bar-track"><i style="width:61.8%"></i></div><b>61.8%</b></td></tr>
+<tr data-s="[12, &quot;Muse-Glimmer-30B-UD-Q4_K_XL-high&quot;, 47, 30, 0, 429.47, 36150, 185, 0.03100372269438786, 0.21904946230155775, 60.57, &quot;meta.svg&quot;, &quot;Muse-Glimmer-30B_UD-Q4_K_XL.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL" data-search="muse-glimmer-30b-ud-q4_k_xl-high unsloth/muse-glimmer-30b-gguf:ud-q4_k_xl muse-glimmer-30b-ud-q4_k_xl mixed"><td class="rank-cell"><span class="rank-badge">12</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/meta.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Muse-Glimmer-30B_UD-Q4_K_XL.html">Muse-Glimmer-30B-UD-Q4_K_XL-high</a><div class="m" title="unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL">unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL</div></div></div></td>
+<td class="n"><span class="pill pill-pass">47</span></td><td class="n"><span class="pill pill-fail">30</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>429.47</strong> <span class="d">/ 709.00</span></td>
+<td class="n" title="77 tasks with context data">36.1k</td>
+<td class="n" title="77 tasks with timing data">185s</td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.031 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.219 <small>mixed</small></td>
+<td class="bar" title="47/77 challenges passed"><div class="bar-track"><i style="width:60.6%"></i></div><b>60.6%</b></td></tr>
+<tr data-s="[13, &quot;Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-xhigh&quot;, 53, 24, 0, 420.1, 67292, 498, 0.011449267809682627, 0.11905413467910927, 59.25, &quot;ukisai.svg&quot;, &quot;Swift-1.5-Qwen3.8-27B-GSQ-RCO_IQ3_S.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S" data-search="swift-1.5-qwen3.8-27b-gsq-rco-iq3_s-xhigh ukisai/swift-1.5-qwen3.8-27b-gsq-rco-gguf:iq3_s swift-1.5-qwen3.8-27b-gsq-rco-iq3_s-xhigh mixed"><td class="rank-cell"><span class="rank-badge">13</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/ukisai.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Swift-1.5-Qwen3.8-27B-GSQ-RCO_IQ3_S.html">Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-xhigh</a><div class="m" title="ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S">ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S</div></div></div></td>
 <td class="n"><span class="pill pill-pass">53</span></td><td class="n"><span class="pill pill-fail">24</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>415.85</strong> <span class="d">/ 716.00</span></td>
+<td class="n score-cell"><strong>420.10</strong> <span class="d">/ 709.00</span></td>
+<td class="n" title="77 tasks with context data">67.3k</td>
+<td class="n" title="77 tasks with timing data">498s</td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.011 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.119 <small>mixed</small></td>
+<td class="bar" title="53/77 challenges passed"><div class="bar-track"><i style="width:59.2%"></i></div><b>59.2%</b></td></tr>
+<tr data-s="[14, &quot;Inkling-2-Mini-medium&quot;, 46, 31, 0, 419.62, 44378, 381, 0.01534858280140817, 0.14149311800722397, 59.19, &quot;thinking-machines-inkling.svg&quot;, &quot;Inkling-2-Mini_Q8_0.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="ggml-org/Inkling-2-Mini-GGUF:Q8_0" data-search="inkling-2-mini-medium ggml-org/inkling-2-mini-gguf:q8_0 inkling-2-mini mixed"><td class="rank-cell"><span class="rank-badge">14</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/thinking-machines-inkling.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Inkling-2-Mini_Q8_0.html">Inkling-2-Mini-medium</a><div class="m" title="ggml-org/Inkling-2-Mini-GGUF:Q8_0">ggml-org/Inkling-2-Mini-GGUF:Q8_0</div></div></div></td>
+<td class="n"><span class="pill pill-pass">46</span></td><td class="n"><span class="pill pill-fail">31</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>419.62</strong> <span class="d">/ 709.00</span></td>
+<td class="n" title="77 tasks with context data">44.4k</td>
+<td class="n" title="77 tasks with timing data">381s</td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.015 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.141 <small>mixed</small></td>
+<td class="bar" title="46/77 challenges passed"><div class="bar-track"><i style="width:59.2%"></i></div><b>59.2%</b></td></tr>
+<tr data-s="[15, &quot;Inkling-2-Mini-Q8_0-high&quot;, 54, 23, 0, 401.2, 56267, 471, 0.011832158890171885, 0.11464463367788583, 56.59, &quot;thinking-machines-inkling.svg&quot;, &quot;Inkling-2-Mini_Q8_0-2.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="ggml-org/Inkling-2-Mini-GGUF:Q8_0" data-search="inkling-2-mini-q8_0-high ggml-org/inkling-2-mini-gguf:q8_0 inkling-2-mini-q8_0-high mixed"><td class="rank-cell"><span class="rank-badge">15</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/thinking-machines-inkling.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Inkling-2-Mini_Q8_0-2.html">Inkling-2-Mini-Q8_0-high</a><div class="m" title="ggml-org/Inkling-2-Mini-GGUF:Q8_0">ggml-org/Inkling-2-Mini-GGUF:Q8_0</div></div></div></td>
+<td class="n"><span class="pill pill-pass">54</span></td><td class="n"><span class="pill pill-fail">23</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>401.20</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">56.3k</td>
 <td class="n" title="77 tasks with timing data">471s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.011</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.111</td>
-<td class="bar" title="53/77 challenges passed"><div class="bar-track"><i style="width:58.1%"></i></div><b>58.1%</b></td></tr>
-<tr data-s="[14, &quot;Bonsai-2.5-27B-PTQ1_0-xhigh&quot;, 49, 28, 0, 381.92, 93846, 500, 0.009914387251020838, 0.06450350582908686, 53.34, &quot;bonsai.svg&quot;, &quot;Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="Ternary-Bonsai-2.5-27B-PTQ1_0-mtp" data-search="bonsai-2.5-27b-ptq1_0-xhigh ternary-bonsai-2.5-27b-ptq1_0-mtp bonsai-2.5-27b-ptq1_0-xhigh declared"><td class="rank-cell"><span class="rank-badge">14</span></td>
-<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/bonsai.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf.html">Bonsai-2.5-27B-PTQ1_0-xhigh</a><div class="m" title="Ternary-Bonsai-2.5-27B-PTQ1_0-mtp">Ternary-Bonsai-2.5-27B-PTQ1_0-mtp</div></div></div></td>
-<td class="n"><span class="pill pill-pass">49</span></td><td class="n"><span class="pill pill-fail">28</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>381.92</strong> <span class="d">/ 716.00</span></td>
-<td class="n" title="77 tasks with context data">93.8k</td>
-<td class="n" title="77 tasks with timing data">500s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.010</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.065</td>
-<td class="bar" title="49/77 challenges passed"><div class="bar-track"><i style="width:53.3%"></i></div><b>53.3%</b></td></tr>
-<tr data-s="[15, &quot;Ornith-1.5-35B-A3B-Q4_K_M&quot;, 46, 31, 0, 368.45, 61417, 380, 0.012597054931980343, 0.10790021697182997, 51.46, &quot;deepreinforce.svg&quot;, &quot;Ornith-1.5-35B-A3B_Q4_K_M.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="bartowski/Ornith-1.5-35B-A3B-GGUF:Q4_K_M" data-search="ornith-1.5-35b-a3b-q4_k_m bartowski/ornith-1.5-35b-a3b-gguf:q4_k_m ornith-1.5-35b-a3b-q4_k_m declared"><td class="rank-cell"><span class="rank-badge">15</span></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.012 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.115 <small>mixed</small></td>
+<td class="bar" title="54/77 challenges passed"><div class="bar-track"><i style="width:56.6%"></i></div><b>56.6%</b></td></tr>
+<tr data-s="[16, &quot;Ornith-1.5-35B-A3B-Q4_K_M&quot;, 45, 32, 0, 385.75, 61417, 380, 0.013198786962928517, 0.113054359511399, 54.41, &quot;deepreinforce.svg&quot;, &quot;Ornith-1.5-35B-A3B_Q4_K_M.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="bartowski/Ornith-1.5-35B-A3B-GGUF:Q4_K_M" data-search="ornith-1.5-35b-a3b-q4_k_m bartowski/ornith-1.5-35b-a3b-gguf:q4_k_m ornith-1.5-35b-a3b-q4_k_m mixed"><td class="rank-cell"><span class="rank-badge">16</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/deepreinforce.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Ornith-1.5-35B-A3B_Q4_K_M.html">Ornith-1.5-35B-A3B-Q4_K_M</a><div class="m" title="bartowski/Ornith-1.5-35B-A3B-GGUF:Q4_K_M">bartowski/Ornith-1.5-35B-A3B-GGUF:Q4_K_M</div></div></div></td>
-<td class="n"><span class="pill pill-pass">46</span></td><td class="n"><span class="pill pill-fail">31</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>368.45</strong> <span class="d">/ 716.00</span></td>
+<td class="n"><span class="pill pill-pass">45</span></td><td class="n"><span class="pill pill-fail">32</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>385.75</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">61.4k</td>
 <td class="n" title="77 tasks with timing data">380s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.013</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.108</td>
-<td class="bar" title="46/77 challenges passed"><div class="bar-track"><i style="width:51.5%"></i></div><b>51.5%</b></td></tr>
-<tr data-s="[16, &quot;Nemotron-3.5-Bolt-74B-A9B-24GB-medium&quot;, 43, 34, 0, 361.45, 52123, 275, 0.017091531546867537, 0.12272848737181757, 50.48, &quot;nvidia.svg&quot;, &quot;NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-2.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF" data-search="nemotron-3.5-bolt-74b-a9b-24gb-medium nvidia/nvidia-nemotron-3.5-bolt-74b-a9b-24gb-gguf nemotron-3.5-bolt-74b-a9b-24gb-medium declared"><td class="rank-cell"><span class="rank-badge">16</span></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.013 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.113 <small>mixed</small></td>
+<td class="bar" title="45/77 challenges passed"><div class="bar-track"><i style="width:54.4%"></i></div><b>54.4%</b></td></tr>
+<tr data-s="[17, &quot;Nemotron-3.5-Bolt-74B-A9B-24GB-high&quot;, 46, 31, 0, 382.25, 77776, 377, 0.013096418562053696, 0.08411058925507262, 53.91, &quot;nvidia.svg&quot;, &quot;NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF" data-search="nemotron-3.5-bolt-74b-a9b-24gb-high nvidia/nvidia-nemotron-3.5-bolt-74b-a9b-24gb-gguf nemotron-3.5-bolt-74b-a9b-24gb-high mixed"><td class="rank-cell"><span class="rank-badge">17</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/nvidia.svg" width="32" height="32" alt=""><div class="run-meta"><a href="NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.html">Nemotron-3.5-Bolt-74B-A9B-24GB-high</a><div class="m" title="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF</div></div></div></td>
+<td class="n"><span class="pill pill-pass">46</span></td><td class="n"><span class="pill pill-fail">31</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>382.25</strong> <span class="d">/ 709.00</span></td>
+<td class="n" title="77 tasks with context data">77.8k</td>
+<td class="n" title="77 tasks with timing data">377s</td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective replacement">0.013 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective replacement">0.084 <small>mixed</small></td>
+<td class="bar" title="46/77 challenges passed"><div class="bar-track"><i style="width:53.9%"></i></div><b>53.9%</b></td></tr>
+<tr data-s="[18, &quot;Bonsai-2.5-27B-PTQ1_0-xhigh&quot;, 51, 26, 0, 361.48, 93846, 500, 0.01005067194845583, 0.06539018097630872, 50.98, &quot;bonsai.svg&quot;, &quot;Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="Ternary-Bonsai-2.5-27B-PTQ1_0-mtp" data-search="bonsai-2.5-27b-ptq1_0-xhigh ternary-bonsai-2.5-27b-ptq1_0-mtp bonsai-2.5-27b-ptq1_0-xhigh mixed"><td class="rank-cell"><span class="rank-badge">18</span></td>
+<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/bonsai.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf.html">Bonsai-2.5-27B-PTQ1_0-xhigh</a><div class="m" title="Ternary-Bonsai-2.5-27B-PTQ1_0-mtp">Ternary-Bonsai-2.5-27B-PTQ1_0-mtp</div></div></div></td>
+<td class="n"><span class="pill pill-pass">51</span></td><td class="n"><span class="pill pill-fail">26</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>361.48</strong> <span class="d">/ 709.00</span></td>
+<td class="n" title="77 tasks with context data">93.8k</td>
+<td class="n" title="77 tasks with timing data">500s</td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.010 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.065 <small>mixed</small></td>
+<td class="bar" title="51/77 challenges passed"><div class="bar-track"><i style="width:51.0%"></i></div><b>51.0%</b></td></tr>
+<tr data-s="[19, &quot;Nemotron-3.5-Bolt-74B-A9B-24GB-medium&quot;, 43, 34, 0, 344.93, 52123, 275, 0.016963859295722035, 0.12181171626681299, 48.65, &quot;nvidia.svg&quot;, &quot;NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-2.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF" data-search="nemotron-3.5-bolt-74b-a9b-24gb-medium nvidia/nvidia-nemotron-3.5-bolt-74b-a9b-24gb-gguf nemotron-3.5-bolt-74b-a9b-24gb-medium mixed"><td class="rank-cell"><span class="rank-badge">19</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/nvidia.svg" width="32" height="32" alt=""><div class="run-meta"><a href="NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-2.html">Nemotron-3.5-Bolt-74B-A9B-24GB-medium</a><div class="m" title="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF</div></div></div></td>
 <td class="n"><span class="pill pill-pass">43</span></td><td class="n"><span class="pill pill-fail">34</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>361.45</strong> <span class="d">/ 716.00</span></td>
+<td class="n score-cell"><strong>344.93</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">52.1k</td>
 <td class="n" title="77 tasks with timing data">275s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.017</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.123</td>
-<td class="bar" title="43/77 challenges passed"><div class="bar-track"><i style="width:50.5%"></i></div><b>50.5%</b></td></tr>
-<tr data-s="[17, &quot;Groot-19B-A3B-261023-Q5_K_M&quot;, 40, 37, 0, 350.2, 44234, 151, 0.030105567208830498, 0.1405273829764438, 48.91, &quot;groot.svg&quot;, &quot;Groot-19B-A3B-261023-i1_Q5_K_M.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="716.00" data-sub="mradermacher/Groot-19B-A3B-261023-i1-GGUF:Q5_K_M" data-search="groot-19b-a3b-261023-q5_k_m mradermacher/groot-19b-a3b-261023-i1-gguf:q5_k_m groot-19b-a3b-261023-q5_k_m mixed"><td class="rank-cell"><span class="rank-badge">17</span></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.017 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.122 <small>mixed</small></td>
+<td class="bar" title="43/77 challenges passed"><div class="bar-track"><i style="width:48.6%"></i></div><b>48.6%</b></td></tr>
+<tr data-s="[20, &quot;Groot-19B-A3B-261023-Q5_K_M&quot;, 39, 38, 0, 319.95, 44234, 151, 0.029744506722602378, 0.13884201744674346, 45.13, &quot;groot.svg&quot;, &quot;Groot-19B-A3B-261023-i1_Q5_K_M.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="mradermacher/Groot-19B-A3B-261023-i1-GGUF:Q5_K_M" data-search="groot-19b-a3b-261023-q5_k_m mradermacher/groot-19b-a3b-261023-i1-gguf:q5_k_m groot-19b-a3b-261023-q5_k_m mixed"><td class="rank-cell"><span class="rank-badge">20</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/groot.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Groot-19B-A3B-261023-i1_Q5_K_M.html">Groot-19B-A3B-261023-Q5_K_M</a><div class="m" title="mradermacher/Groot-19B-A3B-261023-i1-GGUF:Q5_K_M">mradermacher/Groot-19B-A3B-261023-i1-GGUF:Q5_K_M</div></div></div></td>
-<td class="n"><span class="pill pill-pass">40</span></td><td class="n"><span class="pill pill-fail">37</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>350.20</strong> <span class="d">/ 716.00</span></td>
+<td class="n"><span class="pill pill-pass">39</span></td><td class="n"><span class="pill pill-fail">38</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>319.95</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">44.2k</td>
 <td class="n" title="77 tasks with timing data">151s</td>
 <td class="n" title="77 tasks; suite 31f62d652d33; mixed protocol: selective replacement">0.030 <small>mixed</small></td>
-<td class="n" title="77 tasks; suite 31f62d652d33; mixed protocol: selective replacement">0.141 <small>mixed</small></td>
-<td class="bar" title="40/77 challenges passed"><div class="bar-track"><i style="width:48.9%"></i></div><b>48.9%</b></td></tr>
-<tr data-s="[18, &quot;Nemotron-3.5-Bolt-74B-A9B-24GB-high&quot;, 44, 33, 0, 335.78, 77776, 377, 0.01239404080677037, 0.07959963027826425, 49.74, &quot;nvidia.svg&quot;, &quot;NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="675.00" data-sub="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF" data-search="nemotron-3.5-bolt-74b-a9b-24gb-high nvidia/nvidia-nemotron-3.5-bolt-74b-a9b-24gb-gguf nemotron-3.5-bolt-74b-a9b-24gb-high mixed"><td class="rank-cell"><span class="rank-badge">18</span></td>
-<td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/nvidia.svg" width="32" height="32" alt=""><div class="run-meta"><a href="NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.html">Nemotron-3.5-Bolt-74B-A9B-24GB-high</a><div class="m" title="nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF</div></div></div></td>
-<td class="n"><span class="pill pill-pass">44</span></td><td class="n"><span class="pill pill-fail">33</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>335.78</strong> <span class="d">/ 675.00</span></td>
-<td class="n" title="77 tasks with context data">77.8k</td>
-<td class="n" title="77 tasks with timing data">377s</td>
-<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective replacement">0.012 <small>mixed</small></td>
-<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective replacement">0.080 <small>mixed</small></td>
-<td class="bar" title="44/77 challenges passed"><div class="bar-track"><i style="width:49.7%"></i></div><b>49.7%</b></td></tr>
-<tr data-s="[19, &quot;gemma-4-31B-it-UD-Q4_K_XL&quot;, 42, 35, 0, 333.12, 18991, 125, 0.034625858825241405, 0.3593015555263141, 46.53, &quot;google.svg&quot;, &quot;gemma-4-31B-it_UD-Q4_K_XL.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="unsloth/gemma-4-31B-it-GGUF:UD-Q4_K_XL" data-search="gemma-4-31b-it-ud-q4_k_xl unsloth/gemma-4-31b-it-gguf:ud-q4_k_xl gemma-4-31b-it-ud-q4_k_xl declared"><td class="rank-cell"><span class="rank-badge">19</span></td>
+<td class="n" title="77 tasks; suite 31f62d652d33; mixed protocol: selective replacement">0.139 <small>mixed</small></td>
+<td class="bar" title="39/77 challenges passed"><div class="bar-track"><i style="width:45.1%"></i></div><b>45.1%</b></td></tr>
+<tr data-s="[21, &quot;gemma-4-31B-it-UD-Q4_K_XL&quot;, 43, 34, 0, 312.12, 18991, 125, 0.03506241749560842, 0.3638315863952387, 44.02, &quot;google.svg&quot;, &quot;gemma-4-31B-it_UD-Q4_K_XL.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="unsloth/gemma-4-31B-it-GGUF:UD-Q4_K_XL" data-search="gemma-4-31b-it-ud-q4_k_xl unsloth/gemma-4-31b-it-gguf:ud-q4_k_xl gemma-4-31b-it-ud-q4_k_xl mixed"><td class="rank-cell"><span class="rank-badge">21</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/google.svg" width="32" height="32" alt=""><div class="run-meta"><a href="gemma-4-31B-it_UD-Q4_K_XL.html">gemma-4-31B-it-UD-Q4_K_XL</a><div class="m" title="unsloth/gemma-4-31B-it-GGUF:UD-Q4_K_XL">unsloth/gemma-4-31B-it-GGUF:UD-Q4_K_XL</div></div></div></td>
-<td class="n"><span class="pill pill-pass">42</span></td><td class="n"><span class="pill pill-fail">35</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>333.12</strong> <span class="d">/ 716.00</span></td>
+<td class="n"><span class="pill pill-pass">43</span></td><td class="n"><span class="pill pill-fail">34</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>312.12</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">19.0k</td>
 <td class="n" title="77 tasks with timing data">125s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.035</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.359</td>
-<td class="bar" title="42/77 challenges passed"><div class="bar-track"><i style="width:46.5%"></i></div><b>46.5%</b></td></tr>
-<tr data-s="[20, &quot;Qwen3.6-35B-A3B-UD-Q4_K_XL&quot;, 32, 45, 0, 287.55, 64489, 270, 0.013844353930149926, 0.06666870695399477, 40.16, &quot;qwen.svg&quot;, &quot;Qwen3.6-35B-A3B-MTP_UD-Q4_K_XL.html&quot;]" data-basis="declared" data-errors="0" data-challenges="77" data-max="716.00" data-sub="unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL" data-search="qwen3.6-35b-a3b-ud-q4_k_xl unsloth/qwen3.6-35b-a3b-mtp-gguf:ud-q4_k_xl qwen3.6-35b-a3b-ud-q4_k_xl declared"><td class="rank-cell"><span class="rank-badge">20</span></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.035 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.364 <small>mixed</small></td>
+<td class="bar" title="43/77 challenges passed"><div class="bar-track"><i style="width:44.0%"></i></div><b>44.0%</b></td></tr>
+<tr data-s="[22, &quot;Qwen3.6-35B-A3B-UD-Q4_K_XL&quot;, 33, 44, 0, 279.6, 64489, 270, 0.01398397704403424, 0.06734107436893681, 39.44, &quot;qwen.svg&quot;, &quot;Qwen3.6-35B-A3B-MTP_UD-Q4_K_XL.html&quot;]" data-basis="mixed" data-errors="0" data-challenges="77" data-max="709.00" data-sub="unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL" data-search="qwen3.6-35b-a3b-ud-q4_k_xl unsloth/qwen3.6-35b-a3b-mtp-gguf:ud-q4_k_xl qwen3.6-35b-a3b-ud-q4_k_xl mixed"><td class="rank-cell"><span class="rank-badge">22</span></td>
 <td class="run-col"><div class="run-cell"><img class="run-logo" src="assets/qwen.svg" width="32" height="32" alt=""><div class="run-meta"><a href="Qwen3.6-35B-A3B-MTP_UD-Q4_K_XL.html">Qwen3.6-35B-A3B-UD-Q4_K_XL</a><div class="m" title="unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL">unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL</div></div></div></td>
-<td class="n"><span class="pill pill-pass">32</span></td><td class="n"><span class="pill pill-fail">45</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
-<td class="n score-cell"><strong>287.55</strong> <span class="d">/ 716.00</span></td>
+<td class="n"><span class="pill pill-pass">33</span></td><td class="n"><span class="pill pill-fail">44</span></td><td class="n"><span class="pill pill-err is-zero">0</span></td>
+<td class="n score-cell"><strong>279.60</strong> <span class="d">/ 709.00</span></td>
 <td class="n" title="77 tasks with context data">64.5k</td>
 <td class="n" title="77 tasks with timing data">270s</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.014</td>
-<td class="n" title="77 tasks; suite 6747c6076996">0.067</td>
-<td class="bar" title="32/77 challenges passed"><div class="bar-track"><i style="width:40.2%"></i></div><b>40.2%</b></td></tr>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.014 <small>mixed</small></td>
+<td class="n" title="77 tasks; suite 6747c6076996; mixed protocol: selective regrade">0.067 <small>mixed</small></td>
+<td class="bar" title="33/77 challenges passed"><div class="bar-track"><i style="width:39.4%"></i></div><b>39.4%</b></td></tr>
 </tbody></table></div></div>
     <div class="cards-wrap" id="cards"></div>
     <div class="empty-state" id="emptyState">No runs match the current search or filter.</div>

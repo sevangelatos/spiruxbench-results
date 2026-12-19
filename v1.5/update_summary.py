@@ -84,7 +84,7 @@ def totals_path(run_dir: str) -> str:
 
 
 def load_report(run_dir: str, challenges_dir: Path, *,
-                use_current_weights: bool = False) -> tuple[dict, bytes]:
+                use_current_weights: bool = True) -> tuple[dict, bytes]:
     """Return one report snapshot and its stable digest input."""
     run_path = Path(run_dir)
     try:
@@ -1200,12 +1200,13 @@ def main() -> int:
                     help="accept every new or updated run")
     ap.add_argument("--no-redact", action="store_true",
                     help="keep the prompt, logs, and task links (do not redact)")
-    ap.add_argument("--current-weights", action="store_true",
-                    help="score with the current challenge manifest weights instead of "
-                         "the frozen weights recorded per run")
+    ap.add_argument("--original-weights", action="store_true",
+                    help="score with the frozen weights recorded per run instead of "
+                         "the current challenge manifest weights")
     args = ap.parse_args()
     # Redaction is the default; --no-redact opts out and keeps the sensitive parts.
     redact = not args.no_redact
+    use_current_weights = not args.original_weights
 
     if not os.path.isdir(args.runs_dir):
         print(f"runs directory not found: {args.runs_dir}", file=sys.stderr)
@@ -1221,7 +1222,7 @@ def main() -> int:
     for run_id, run_dir in runs:
         try:
             data, raw = load_report(run_dir, args.challenges,
-                                    use_current_weights=args.current_weights)
+                                    use_current_weights=use_current_weights)
         except (OSError, ValueError) as exc:
             print(f"{run_id}: cannot load run data: {exc}", file=sys.stderr)
             return 2
