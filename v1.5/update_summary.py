@@ -116,15 +116,11 @@ def load_report(run_dir: str, challenges_dir: Path, *,
     return data, json.dumps(stable, sort_keys=True).encode()
 
 
-def propose_filename(model: str, run_id: str) -> str:
-    """Derive a readable artifact name from the reported model name."""
-    base = (model or run_id).rsplit("/", 1)[-1]
-    parts = [p for p in base.split(":") if p]
-    if parts:
-        parts[0] = re.sub(r"-gguf$", "", parts[0], flags=re.I)
-    name = "_".join(parts) or run_id
+def propose_filename(run_id: str) -> str:
+    """Derive a readable artifact name from the run name."""
+    name = os.path.basename(run_id)
     name = re.sub(r"[^A-Za-z0-9._-]+", "_", name)
-    return name if name.lower().endswith(".html") else name + ".html"
+    return name + ".html"
 
 
 def existing_artifacts(summary_dir: str) -> set:
@@ -208,12 +204,14 @@ def read_totals(report_data: dict, run_id: str) -> dict:
     totals = report_data.get("totals", {})
     # report.py writes null for final_score_pct when the weight total is zero.
     title = report_data.get("title") or {}
+    subtitle = title.get("subtitle") or ""
+    model = (report_data.get("model") or {}).get("name") or subtitle or run_id
     return {
         "run_id": run_id,
         "title": title.get("title") or "",
-        "subtitle": title.get("subtitle") or "",
+        "subtitle": subtitle,
         "logo": title.get("logo") or "",
-        "model": (report_data.get("model") or {}).get("name") or run_id,
+        "model": model,
         "challenges": int(totals.get("challenges") or 0),
         "passed": int(totals.get("passed") or 0),
         "failed": int(totals.get("failed") or 0),
@@ -242,8 +240,7 @@ def seed_mapping(runs: list, reports: dict, mapping: dict, summary_dir: str) -> 
     for run_id, run_dir in runs:
         if run_id in mapping:
             continue
-        model = (reports[run_id].get("model") or {}).get("name") or None
-        name = propose_filename(model, run_id)
+        name = propose_filename(run_id)
         if name not in claimed and os.path.isfile(os.path.join(summary_dir, name)):
             mapping[run_id] = {"file": name, "digest": None, "redacted": False}
             claimed.add(name)
@@ -286,7 +283,7 @@ def confirm_run(run_id: str, state: str, name: str, mode: str) -> str | None:
     return ask_name(f"  store {state} report for {run_id}?", default=name)
 
 
-def title_for_summary(run_dir: str, run_id: str, model: str) -> tuple[dict | None, bytes]:
+def title_for_summary(run_dir: str, run_id: str, model: str | None) -> tuple[dict | None, bytes]:
     """Return the title override and digest bytes without modifying the run."""
     path = os.path.join(run_dir, "title.json")
     if os.path.isfile(path):
@@ -1263,7 +1260,7 @@ def main() -> int:
 
         state = "updated" if name else "new"
         if not name:
-            name = unique_name(propose_filename(totals["model"], run_id), taken)
+            name = unique_name(propose_filename(run_id), taken)
 
         chosen = confirm_run(run_id, state, name, mode)
         while chosen is not None and chosen in taken and chosen != name:

@@ -1,116 +1,116 @@
 {
   "Bonsai-2.5-27B-PTQ1_0-xhigh": {
-    "file": "Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf.html",
+    "file": "Bonsai-2.5-27B-PTQ1_0-xhigh.html",
     "digest": "74defd848ad8987e606792134a7f1214039c0436c1e369281bbcfcc36a81cb5a",
     "redacted": true
   },
   "DaisyRose-27B-Q4_K_XL": {
-    "file": "DaisyRose-27B_Q4_K_XL.html",
+    "file": "DaisyRose-27B-Q4_K_XL.html",
     "digest": "9419241fcfdc995d1a2a2062ee33705682a75a7e746db33347e6e19794b92f0c",
     "redacted": true
   },
   "DaisyRose-27B-Q4_K_XL-xhigh": {
-    "file": "DaisyRose-27B_Q4_K_XL-2.html",
+    "file": "DaisyRose-27B-Q4_K_XL-xhigh.html",
     "digest": "663c6f7ef8887cae75389ee09a27e3567bfafe211970e97262c97875f805ea6a",
     "redacted": true
   },
   "Groot-19B-A3B-261023-Q5_K_M": {
-    "file": "Groot-19B-A3B-261023-i1_Q5_K_M.html",
+    "file": "Groot-19B-A3B-261023-Q5_K_M.html",
     "digest": "a457913bbab3684787d6e9b745ddfc8d3b3b1465b97b276b4f7e3b3f97552f36",
     "redacted": true
   },
   "Inkling-2-Mini": {
-    "file": "Inkling-2-Mini_Q8_0.html",
+    "file": "Inkling-2-Mini.html",
     "digest": "8da8df5ba6032e1a0544d83c52efc84e6385d3fc2e42508a5b63ad922830fce6",
     "redacted": true
   },
   "Inkling-2-Mini-Q8_0-high": {
-    "file": "Inkling-2-Mini_Q8_0-2.html",
+    "file": "Inkling-2-Mini-Q8_0-high.html",
     "digest": "4a922f3a50f29b40ae25389d7481e3c0dec3dfae4e710173f8bc1d247cce481e",
     "redacted": true
   },
   "Muse-Glimmer-1.5-30B-INT4-xhigh": {
-    "file": "unknown.html",
-    "digest": "e66201e5b98959e8c5ae2d7fe940e734156f67f11614c4628ce021be1d6d4a9a",
+    "file": "Muse-Glimmer-1.5-30B-INT4-xhigh.html",
+    "digest": "aee5226b929336ac187c6b8dd6e8b5f87ba360ad445c26b164899689f7f9a655",
     "redacted": true
   },
   "Muse-Glimmer-30B-UD-Q4_K_XL": {
-    "file": "Muse-Glimmer-30B_UD-Q4_K_XL.html",
+    "file": "Muse-Glimmer-30B-UD-Q4_K_XL.html",
     "digest": "4e95929114d3db9d35e2f0ab15ef4a0d1c3e697bdbe95e2c1636dc3b16f512a3",
     "redacted": true
   },
   "NemoChonk-Nano-95B-A7B-Preview-max": {
-    "file": "NemoChonk-Nano-95B-A7B-Preview.html",
+    "file": "NemoChonk-Nano-95B-A7B-Preview-max.html",
     "digest": "2c44d95f71965b68afc8c6f3b3269e106a54eaca9a351f59716623fcae791c72",
     "redacted": true
   },
   "Nemotron-3.5-Bolt-74B-A9B-24GB-high": {
-    "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.html",
+    "file": "Nemotron-3.5-Bolt-74B-A9B-24GB-high.html",
     "digest": "7c228a873d932090d3dc76d4ce7f4ee8cea4601a8f57511d4fae1c8cf44838af",
     "redacted": true
   },
   "Nemotron-3.5-Bolt-74B-A9B-24GB-medium": {
-    "file": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-2.html",
+    "file": "Nemotron-3.5-Bolt-74B-A9B-24GB-medium.html",
     "digest": "ec187691bca4d97013e3174d96b683531286cffe197f9dadd4278506c23b730b",
     "redacted": true
   },
   "Ornith-1.5-35B-A3B-Q4_K_M": {
-    "file": "Ornith-1.5-35B-A3B_Q4_K_M.html",
+    "file": "Ornith-1.5-35B-A3B-Q4_K_M.html",
     "digest": "bf43a3d0b88c7c42ef193b3472602d3274c2964552919e86339f7699716547a0",
     "redacted": true
   },
   "Qwen3.6-35B-A3B-UD-Q4_K_XL": {
-    "file": "Qwen3.6-35B-A3B-MTP_UD-Q4_K_XL.html",
+    "file": "Qwen3.6-35B-A3B-UD-Q4_K_XL.html",
     "digest": "6791e7826831b5de91e161b40a60714d82f1541356516875e0626cccc6c4dea4",
     "redacted": true
   },
   "Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL": {
-    "file": "Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf.html",
+    "file": "Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL.html",
     "digest": "fed732c34755b88bd7e3fdd9e6553f3d6e2363f4f021f20715e2d68f40583936",
     "redacted": true
   },
   "Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-xhigh": {
-    "file": "Qwen3.8-27B-unsloth-UD3-Q4_K_XL.gguf-2.html",
+    "file": "Qwen3.8-27B-unsloth-UD3.0-Q4_K_XL-xhigh.html",
     "digest": "65391abb3ee0488c588f852202b0ea74416feba33197fd7632778a0d2534780e",
     "redacted": true
   },
   "Qwen3.8-Flash-Next-UD-IQ4_XS": {
-    "file": "Qwen3.8-Flash-Next_UD-IQ4_XS.html",
+    "file": "Qwen3.8-Flash-Next-UD-IQ4_XS.html",
     "digest": "14404b046fb91c4f7c112694aceee6986b60ad013067910a3ee5790db53520d0",
     "redacted": true
   },
   "Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh": {
-    "file": "Qwen3.8-Flash-Next_UD-IQ4_XS-2.html",
+    "file": "Qwen3.8-Flash-Next-UD-IQ4_XS-xhigh.html",
     "digest": "ec3c0a40e921609a807f0b182e234196d08145543b8cf2693acc8e3b59e0b58b",
     "redacted": true
   },
   "Qwen4-35B-A3B-UD-Q4_K_XL-high": {
-    "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf.html",
+    "file": "Qwen4-35B-A3B-UD-Q4_K_XL-high.html",
     "digest": "db72be0f7eb6b02aadada27edbda69e31dbe88384b09306f10f0f719cf231e49",
     "redacted": true
   },
   "Qwen4-35B-A3B-UD-Q4_K_XL-high-64k": {
-    "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-3.html",
+    "file": "Qwen4-35B-A3B-UD-Q4_K_XL-high-64k.html",
     "digest": "08d776a802726ae5f6aa9763f1a00e8fcf7d1e2a44715e21625337229429a3ee",
     "redacted": true
   },
   "Qwen4-35B-A3B-UD-Q4_K_XL-xhigh": {
-    "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf-2.html",
+    "file": "Qwen4-35B-A3B-UD-Q4_K_XL-xhigh.html",
     "digest": "5eec794968e6aeaa716e2b067d0b32a09060692862504666911c39744fc60834",
     "redacted": true
   },
   "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-xhigh": {
-    "file": "Swift-1.5-Qwen3.8-27B-GSQ-RCO_IQ3_S.html",
+    "file": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-xhigh.html",
     "digest": "38cf22bdac25026c27cf0424a40f172d094d653c4d536efe3716096c9fc6308c",
     "redacted": true
   },
   "Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-xhigh": {
-    "file": "Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO_IQ3_S.html",
+    "file": "Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-xhigh.html",
     "digest": "ec1e87d1ea5c27bc9e37bd9f88be7bc284552716501bcd6fe00fb91126d607cd",
     "redacted": true
   },
   "gemma-4-31B-it-UD-Q4_K_XL": {
-    "file": "gemma-4-31B-it_UD-Q4_K_XL.html",
+    "file": "gemma-4-31B-it-UD-Q4_K_XL.html",
     "digest": "01e3e9c331efa0c0ec55b1146537c7ae859bf22c83d37125c4a81e49c530f1c8",
     "redacted": true
   }
