@@ -29,6 +29,11 @@
     "digest": "4a922f3a50f29b40ae25389d7481e3c0dec3dfae4e710173f8bc1d247cce481e",
     "redacted": true
   },
+  "Muse-Glimmer-1.5-30B-INT4-xhigh": {
+    "file": "unknown.html",
+    "digest": "e66201e5b98959e8c5ae2d7fe940e734156f67f11614c4628ce021be1d6d4a9a",
+    "redacted": true
+  },
   "Muse-Glimmer-30B-UD-Q4_K_XL": {
     "file": "Muse-Glimmer-30B_UD-Q4_K_XL.html",
     "digest": "4e95929114d3db9d35e2f0ab15ef4a0d1c3e697bdbe95e2c1636dc3b16f512a3",

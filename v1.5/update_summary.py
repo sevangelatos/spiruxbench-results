@@ -213,7 +213,7 @@ def read_totals(report_data: dict, run_id: str) -> dict:
         "title": title.get("title") or "",
         "subtitle": title.get("subtitle") or "",
         "logo": title.get("logo") or "",
-        "model": (report_data.get("model") or {}).get("name") or "unknown",
+        "model": (report_data.get("model") or {}).get("name") or run_id,
         "challenges": int(totals.get("challenges") or 0),
         "passed": int(totals.get("passed") or 0),
         "failed": int(totals.get("failed") or 0),
@@ -242,7 +242,7 @@ def seed_mapping(runs: list, reports: dict, mapping: dict, summary_dir: str) -> 
     for run_id, run_dir in runs:
         if run_id in mapping:
             continue
-        model = (reports[run_id].get("model") or {}).get("name") or "unknown"
+        model = (reports[run_id].get("model") or {}).get("name") or None
         name = propose_filename(model, run_id)
         if name not in claimed and os.path.isfile(os.path.join(summary_dir, name)):
             mapping[run_id] = {"file": name, "digest": None, "redacted": False}
@@ -1227,7 +1227,7 @@ def main() -> int:
             print(f"{run_id}: cannot load run data: {exc}", file=sys.stderr)
             return 2
         # Read the title separately because it may have changed since the report.
-        model = (data.get("model") or {}).get("name") or "unknown"
+        model = (data.get("model") or {}).get("name") or None
         title, title_bytes = title_for_summary(run_dir, run_id, model)
         if title:
             data["title"] = title
