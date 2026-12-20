@@ -2,9 +2,10 @@
 """Update this summary directory from the benchmark results in runs/.
 
 The summary directory holds one re-rendered copy of each run's report.html
-plus an index.html that ranks every listed run. When scores.json is available,
-the page, index, and trajectories use the same live score snapshot and run
-artifacts. Otherwise they use the saved report.json. Links are rebased to
+plus an index.html that ranks every listed run. The page, index, trajectories,
+and challenges pages use the same live score-based snapshot and run artifacts.
+Runs without scores.json are skipped with a warning; a saved report.json is
+never used as a substitute for score data. Links are rebased to
 ../runs/<run>/ so they resolve from this directory.
 
 A run needs a re-render when the report data or redact choice changes, or
@@ -83,35 +84,26 @@ def totals_path(run_dir: str) -> str:
     return os.path.join(run_dir, "report.json")
 
 
-def load_report(run_dir: str, challenges_dir: Path, *,
-                use_current_weights: bool = True) -> tuple[dict, bytes]:
-    """Return one report snapshot and its stable digest input."""
+def load_report(run_dir: str, challenges_dir: Path) -> tuple[dict, bytes]:
+    """Rebuild one score-based report snapshot and its stable digest input."""
     run_path = Path(run_dir)
-    try:
-        scores = report.load_scores(run_path / "scores.json")
-    except FileNotFoundError:
-        scores = None
+    # scores.json is mandatory.  In particular, do not fall back to report.json
+    # when it is absent or unreadable.
+    scores = report.load_scores(run_path / "scores.json")
 
+    # The saved report can supply only the originally requested model name.
+    # Its challenge records, weights, totals, and efficiency data are not inputs.
+    saved = {}
     cache = run_path / "report.json"
     try:
-        raw = cache.read_bytes()
-        saved = json.loads(raw)
-        if not isinstance(saved, dict):
-            raise ValueError(f"{cache} must contain an object")
+        candidate = json.loads(cache.read_bytes())
+        if isinstance(candidate, dict):
+            saved = candidate
     except (OSError, ValueError):
-        if scores is None:
-            raise
-        saved = {}
-    if scores is None:
-        return saved, raw
-
-    # Keep metadata for archived/custom tasks whose manifests aren't available.
-    metadata = {c["id"]: c for c in saved.get("challenges") or []
-                if isinstance(c, dict) and isinstance(c.get("id"), str)}
-    requested = (saved.get("model") or {}).get("requested")
-    data = report.build_report(run_path, challenges_dir, requested, scores=scores,
-                               manifest_fallback=metadata,
-                               use_current_weights=use_current_weights)
+        pass
+    saved_model = saved.get("model") or {}
+    requested = saved_model.get("requested") if isinstance(saved_model, dict) else None
+    data = report.build_report(run_path, challenges_dir, requested, scores=scores)
     stable = {key: value for key, value in data.items() if key != "generated_at"}
     return data, json.dumps(stable, sort_keys=True).encode()
 
@@ -181,16 +173,18 @@ def save_map(summary_dir: str, mapping: dict) -> None:
 
 
 def discover_runs(runs_dir: str) -> list:
-    """Return runs with live scores or a cached report JSON."""
+    """Return score-based runs, warning about report-only directories."""
     runs = []
     for entry in sorted(os.listdir(runs_dir)):
         d = os.path.join(runs_dir, entry)
         if not os.path.isdir(d) or entry.startswith("."):
             continue
         # report.html is only a generated view; summary renders its own copy.
-        # Live scores can rebuild the report, while report.json is the fallback.
-        if os.path.exists(os.path.join(d, "scores.json")) or os.path.exists(totals_path(d)):
+        if os.path.isfile(os.path.join(d, "scores.json")):
             runs.append((entry, d))
+        elif os.path.exists(totals_path(d)):
+            print(f"warning: skipping {entry}: report.json has no scores.json; "
+                  "cached report data will not be used", file=sys.stderr)
     return runs
 
 
@@ -318,9 +312,6 @@ def render_index(rows: list) -> str:
         ratios = r.get("efficiency", {})
         score_per_sec = ratios.get("points_per_second")
         score_per_1k = ratios.get("points_per_1k_output")
-        estimate = ratios.get("legacy_points_per_1k_output")
-        if score_per_1k is None and estimate is not None:
-            score_per_1k = estimate
         logo = r["logo"] or report.get_logo(run_label or sub_label) \
             or report.GENERIC_LOGO
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", logo):
@@ -334,7 +325,6 @@ def render_index(rows: list) -> str:
                                       score_per_sec if score_per_sec is not None else -1,
                                       score_per_1k if score_per_1k is not None else -1, round(r["pct"], 2),
                                       logo, r["artifact"]]))
-        basis = ratios.get("basis") or "standard"
         error_tasks = ratios.get("error_tasks") or []
         errors_tag = ""
         if error_tasks:
@@ -344,23 +334,17 @@ def render_index(rows: list) -> str:
         avg_time_str = f"{report.compact(avg_time)}s" if avg_time is not None else '—'
         def ratio_cell(value, reason):
             if value is not None:
-                label = f'{ratios.get("tasks", "?")} tasks; suite {ratios.get("suite", "")[:12]}'
-                tag = ""
-                if ratios.get("basis") == "legacy":
-                    label += "; legacy run, fixed historical weights, settings may differ"
-                    tag = " <small>legacy</small>"
-                if ratios.get("basis") == "mixed":
-                    label += f'; mixed protocol: {ratios["comparison_note"]}'
-                    tag = " <small>mixed</small>"
-                return f'<td class="n" title="{html.escape(label, quote=True)}">{value:.3f}{tag}</td>\n'
-            tooltip = html.escape(ratios.get(reason, "No verified comparison evidence"), quote=True)
+                label = (f'{ratios.get("tasks", "?")} active challenges; '
+                         'current manifest weights')
+                return f'<td class="n" title="{html.escape(label, quote=True)}">{value:.3f}</td>\n'
+            tooltip = html.escape(ratios.get(reason, "No verified active-set efficiency evidence"), quote=True)
             return f'<td class="n muted" title="{tooltip}">—</td>\n'
         logo_img = f'<img class="run-logo" src="assets/{html.escape(logo, quote=True)}" width="32" height="32" alt="">'
         rank_cls = f" rank-{i}" if i <= 3 else ""
         pass_rate = f'{r["passed"]}/{r["challenges"]}' if r["challenges"] else "0/0"
-        search_blob = html.escape(f"{run_label} {sub_label} {r['run_id']} {basis}".lower(), quote=True)
+        search_blob = html.escape(f"{run_label} {sub_label} {r['run_id']}".lower(), quote=True)
         body.append(
-            f'<tr data-s="{data}" data-basis="{html.escape(basis, quote=True)}" '
+            f'<tr data-s="{data}" '
             f'data-errors="{"1" if error_tasks else "0"}" data-challenges="{r["challenges"]}" '
             f'data-max="{r["max_possible"]:.2f}" data-sub="{html.escape(sub_label, quote=True)}" '
             f'data-search="{search_blob}">'
@@ -401,8 +385,6 @@ def render_index(rows: list) -> str:
     for r in rows:
         ef = r.get("efficiency") or {}
         v = ef.get("points_per_1k_output")
-        if v is None:
-            v = ef.get("legacy_points_per_1k_output")
         if v is not None:
             eff_rows.append((v, r))
     tok_run = max(eff_rows, key=lambda x: x[0]) if eff_rows else None
@@ -840,8 +822,6 @@ body.view-table .cards-wrap{{display:none}}
         <div class="chip-row" id="filterChips" role="group" aria-label="Quick filters">
           <button type="button" class="chip active" data-filter="all">All</button>
           <button type="button" class="chip" data-filter="full">Full Suite</button>
-          <button type="button" class="chip" data-filter="standard">Standard</button>
-          <button type="button" class="chip" data-filter="mixed">Mixed / Legacy</button>
         </div>
         <div class="mobile-sort">
           <select id="mobileSort" aria-label="Sort runs">
@@ -873,7 +853,7 @@ body.view-table .cards-wrap{{display:none}}
 
   <details class="notes">
     <summary>Scoring &amp; efficiency notes <span>▾</span></summary>
-    <p>Click any column header to sort. Efficiency divides points by total agent wall time or recorded output tokens over the same tasks. Mixed rows combine attempts outside the original protocol. Legacy rows use the fixed historical 78-task weights and may combine settings. Runs tagged errors contain attempts that ended in infrastructure failures; their efficiency ratios are withheld. Context footprint is a separate estimate. Hover over a ratio cell for task and suite details.</p>
+    <p>Click any column header to sort. Efficiency divides current-weight points by total agent wall time or recorded output tokens. Both ratios require a graded attempt for every active challenge; wall-time and output-token evidence are checked independently, and an affected ratio is withheld with a reason. Retired or unknown raw score entries are ignored. Runs tagged errors contain attempts that ended in infrastructure failures; their efficiency ratios are withheld. Context footprint is a separate estimate. Hover over a ratio cell for the active task count and weight source.</p>
   </details>
 </div>
 
@@ -1070,12 +1050,9 @@ function applyFilters(){{
   let shown=0,total=tb.rows.length;
   [...tb.rows].forEach(r=>{{
     const matchText=!searchTerm||(r.dataset.search||'').includes(searchTerm);
-    const basis=r.dataset.basis||'standard';
     const ch=Number(r.dataset.challenges||0);
     let matchChip=true;
     if(activeFilter==='full')matchChip=maxChallenges>0&&ch>=maxChallenges;
-    else if(activeFilter==='standard')matchChip=basis==='standard';
-    else if(activeFilter==='mixed')matchChip=basis==='mixed'||basis==='legacy';
     const ok=matchText&&matchChip;
     r.classList.toggle('is-hidden',!ok);
     if(ok)shown++;
@@ -1197,13 +1174,9 @@ def main() -> int:
                     help="accept every new or updated run")
     ap.add_argument("--no-redact", action="store_true",
                     help="keep the prompt, logs, and task links (do not redact)")
-    ap.add_argument("--original-weights", action="store_true",
-                    help="score with the frozen weights recorded per run instead of "
-                         "the current challenge manifest weights")
     args = ap.parse_args()
     # Redaction is the default; --no-redact opts out and keeps the sensitive parts.
     redact = not args.no_redact
-    use_current_weights = not args.original_weights
 
     if not os.path.isdir(args.runs_dir):
         print(f"runs directory not found: {args.runs_dir}", file=sys.stderr)
@@ -1213,13 +1186,12 @@ def main() -> int:
 
     runs = discover_runs(args.runs_dir)
     if not runs:
-        print(f"no runs with scores.json or report.json under {args.runs_dir}")
+        print(f"no runs with scores.json under {args.runs_dir}")
         return 1
     reports, digests = {}, {}
     for run_id, run_dir in runs:
         try:
-            data, raw = load_report(run_dir, args.challenges,
-                                    use_current_weights=use_current_weights)
+            data, raw = load_report(run_dir, args.challenges)
         except (OSError, ValueError) as exc:
             print(f"{run_id}: cannot load run data: {exc}", file=sys.stderr)
             return 2
